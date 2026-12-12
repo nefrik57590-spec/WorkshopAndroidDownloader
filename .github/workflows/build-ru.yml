@@ -16,36 +16,61 @@ jobs:
 
       - name: Translate to Russian
         run: |
-          pip install deep-translator
-          python3 -c '
-          import os, re
+          pip install -q deep-translator
+          python3 -u -c '
+          import os, re, time
           from deep_translator import GoogleTranslator
+
           translator = GoogleTranslator(source="zh-CN", target="ru")
           cache = {}
+          count = 0
+
+          def translate_safe(text):
+              for attempt in range(4):
+                  try:
+                      res = translator.translate(text)
+                      if res:
+                          return res
+                  except Exception as e:
+                      time.sleep(1.5 * (attempt + 1))
+              return text
+
           def tr(m):
+              global count
               s = m.group(1)
-              if not re.search(r"[\u4e00-\u9fa5]", s) or "http" in s or "/" in s: return m.group(0)
+              if not re.search(r"[\u4e00-\u9fa5]", s) or "http" in s:
+                  return m.group(0)
               if s not in cache:
-                  parts = re.split(r"(\$\{[^}]+\}|\$[a-zA-Z0-9_]+|%[0-9$]*[sdif]|\\n)", s)
+                  parts = re.split(r"(\$\{[^}]+\}|\$[a-zA-Z0-9_]+|%[0-9$]*[sdif]|\\n|\\t)", s)
                   res = []
                   for p in parts:
                       if re.search(r"[\u4e00-\u9fa5]", p):
-                          try:
-                              t = translator.translate(p)
-                              res.append(t.replace("\"", "\\\"") if t else p)
-                          except:
-                              res.append(p)
+                          t = translate_safe(p)
+                          t = t.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")
+                          res.append(t)
+                          time.sleep(0.15)
                       else:
                           res.append(p)
                   cache[s] = "".join(res)
+                  count += 1
+                  if count % 25 == 0:
+                      print(f"Translated {count} strings... Last: {s[:15]} -> {cache[s][:15]}")
               return f"\"{cache[s]}\""
-          for root, _, files in os.walk("app/src/main"):
-              for f in files:
-                  if f.endswith((".kt", ".xml")):
-                      p = os.path.join(root, f)
-                      t = open(p, encoding="utf-8").read()
-                      nt = re.sub(r"\"([^\n\"\\]*(?:\\.[^\n\"\\]*)*)\"", tr, t)
-                      if t != nt: open(p, "w", encoding="utf-8").write(nt)
+
+          for folder in ["app/src/main", "workshop-core/src/main"]:
+              if not os.path.exists(folder):
+                  continue
+              for root, _, files in os.walk(folder):
+                  for f in files:
+                      if f.endswith((".kt", ".xml")):
+                          p = os.path.join(root, f)
+                          with open(p, "r", encoding="utf-8") as file:
+                              t = file.read()
+                          nt = re.sub(r"\"([^\n\"\\]*(?:\\.[^\n\"\\]*)*)\"", tr, t)
+                          if t != nt:
+                              with open(p, "w", encoding="utf-8") as file:
+                                  file.write(nt)
+          print(f"DONE! Total unique strings translated: {count}")
           '
 
       - name: Build APK
@@ -56,6 +81,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Russian-Workshop-APK
+          name: Russian-Workshop-APK-v2
           path: app/build/outputs/apk/debug/app-debug.apk
           
