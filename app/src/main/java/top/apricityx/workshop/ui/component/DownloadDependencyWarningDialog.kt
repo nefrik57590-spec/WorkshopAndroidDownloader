@@ -22,7 +22,7 @@ fun DownloadDependencyWarningDialog(
 ) {
     WorkshopDialog(
         onDismissRequest = onDismissRequest,
-        title = { Text("还有前置未下载") },
+        title = { Text("Есть незагруженные зависимости") },
         buttons = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -33,25 +33,25 @@ fun DownloadDependencyWarningDialog(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = onDownloadAllWithDependencies,
                 ) {
-                    Text("下载所有前置并下载模组")
+                    Text("Скачать зависимости и мод")
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
                 ) {
                     WorkshopTextButton(onClick = onDismissRequest) {
-                        Text("取消")
+                        Text("Отмена")
                     }
                     WorkshopOutlinedButton(onClick = onDownloadOnlyCurrent) {
-                        Text("只下载模组")
+                        Text("Скачать только мод")
                     }
                 }
             }
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("「${item.title}」还有 ${requiredItems.size} 个前置工坊物品未下载。")
-            Text("你可以选择下载所有前置后再下载模组，或者只下载当前模组。")
+            Text("Для «${item.title}» не загружено зависимостей: ${requiredItems.size}.")
+            Text("Можно сначала загрузить все зависимости или скачать только этот мод.")
             Text(
                 text = requiredItems.joinToString(separator = "\n") { "• ${it.title}" },
             )

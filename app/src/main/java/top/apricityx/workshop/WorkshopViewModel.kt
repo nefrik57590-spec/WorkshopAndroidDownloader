@@ -338,7 +338,7 @@ class WorkshopViewModel(
         val entries = _uiState.value.modLibraryState.items.latestVersionsForUpdateCheck()
         if (entries.isEmpty()) {
             viewModelScope.launch {
-                _toastMessages.emit("模组库还是空的，没有可检查的模组。")
+                _toastMessages.emit("В библиотеке модов нет элементов для проверки.")
             }
             return
         }
@@ -387,7 +387,7 @@ class WorkshopViewModel(
                                         message = if (error.isTimeoutRequestFailure()) {
                                             REQUEST_TIMEOUT_MESSAGE
                                         } else {
-                                            error.message ?: "检查更新失败。"
+                                            error.message ?: "Не удалось проверить обновления."
                                         },
                                     )
                                 },
@@ -539,9 +539,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (allowed) {
-                    "已允许带 Steam 登录态的 HTTP 请求，请仅在可信网络环境下使用。"
+                    "Разрешены HTTP-запросы с авторизацией Steam. Используйте эту настройку только в доверенных сетях."
                 } else {
-                    "已禁止带 Steam 登录态的 HTTP 请求。"
+                    "HTTP-запросы с авторизацией Steam запрещены."
                 },
             )
         }
@@ -560,9 +560,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (enabled) {
-                    "已开启实验性创意工坊直连策略，暂时不可用的线路会自动重试，无需重启应用。"
+                    "Экспериментальное прямое подключение к Workshop включено. Временно недоступные маршруты будут автоматически повторяться; перезапуск приложения не требуется."
                 } else {
-                    "已关闭实验性创意工坊直连策略。"
+                    "Экспериментальное прямое подключение к Workshop отключено."
                 },
             )
         }
@@ -581,9 +581,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (enabled) {
-                    "已开启自动重命名，之后下载的单文件模组会使用模组名作为文件名。"
+                    "Автоматическое переименование включено. Для новых модов из одного файла будет использоваться название мода."
                 } else {
-                    "已关闭自动重命名模组文件。"
+                    "Автоматическое переименование файлов модов отключено."
                 },
             )
         }
@@ -614,7 +614,7 @@ class WorkshopViewModel(
             )
         }
         viewModelScope.launch {
-            _toastMessages.emit("已切换为${frontendMode.displayName()}前端。")
+            _toastMessages.emit("Выбран стиль интерфейса: ${frontendMode.displayName()}.")
         }
     }
 
@@ -624,7 +624,7 @@ class WorkshopViewModel(
             state.copy(
                 settingsState = state.settingsState.copy(
                     selectedSteamLanguagePreference = languagePreference,
-                    message = "已切换 Steam 语言偏好：${languagePreference.displayName()}。",
+                    message = "Выбран язык запросов Steam: ${languagePreference.displayName()}.",
                 ),
             )
         }
@@ -681,10 +681,10 @@ class WorkshopViewModel(
         val savedCredentials = baiduTranslationCredentialsRepository.getCredentials()
         val hasSavedCredentials = savedCredentials.isConfigured()
         val statusMessage = when {
-            hasSavedCredentials -> "已保存百度大模型文本翻译的 AppID 和 API Key。"
+            hasSavedCredentials -> "AppID и API Key для Baidu AI Text Translation сохранены."
             savedCredentials.appId.isBlank() && savedCredentials.apiKey.isBlank() ->
-                "已清除百度大模型文本翻译的 AppID 和 API Key。"
-            else -> "已保存当前填写内容，但要同时提供 AppID 和 API Key 才能调用百度大模型文本翻译。"
+                "Данные AppID и API Key для Baidu AI Text Translation удалены."
+            else -> "Введённые данные сохранены. Для использования Baidu AI Text Translation необходимо указать и AppID, и API Key."
         }
         _uiState.update { state ->
             state.copy(
@@ -754,7 +754,7 @@ class WorkshopViewModel(
                             isTesting = false,
                             testResultText = translatedText,
                             testFailureReason = null,
-                            message = "百度大模型文本翻译测试成功。",
+                            message = "Проверка Baidu AI Text Translation прошла успешно.",
                         ),
                     )
                 }
@@ -764,7 +764,7 @@ class WorkshopViewModel(
                         baiduTranslationApiKeyState = state.baiduTranslationApiKeyState.copy(
                             isTesting = false,
                             testResultText = null,
-                            testFailureReason = error.message ?: "百度大模型文本翻译测试失败，请稍后重试。",
+                            testFailureReason = error.message ?: "Не удалось проверить Baidu AI Text Translation. Попробуйте позже.",
                             message = null,
                         ),
                     )
@@ -988,14 +988,14 @@ class WorkshopViewModel(
             result.onSuccess(::applySteamSignInStep)
                 .onFailure { error ->
                     appendSteamLoginFailure("UI: Steam login step failed.", error)
-                    setSteamLoginSubmitting(false, error.message ?: "Steam 登录失败。")
+                    setSteamLoginSubmitting(false, error.message ?: "Не удалось войти в Steam.")
                 }
         }
     }
 
     fun switchToAnonymousSteamAccount() {
         steamAuthRepository.setActiveAccount(null)
-        syncSteamAuthState(message = "已切换为匿名浏览。")
+        syncSteamAuthState(message = "Включён анонимный просмотр.")
         primeSteamWebSessionAsync(force = true)
     }
 
@@ -1026,11 +1026,11 @@ class WorkshopViewModel(
 
     fun removeSteamAccount(accountId: String) {
         if (downloadCenterManager.hasRecoverableTasksForAccount(accountId)) {
-            syncSteamAuthState(message = "该账号仍绑定着可恢复的下载任务，暂时不能删除。")
+            syncSteamAuthState(message = "Этот аккаунт привязан к восстанавливаемым задачам загрузки, поэтому удалить его пока нельзя.")
             return
         }
         steamAuthRepository.removeAccount(accountId)
-        syncSteamAuthState(message = "已删除 Steam 账号。")
+        syncSteamAuthState(message = "Аккаунт Steam удалён.")
     }
 
     fun saveDownloadSettings() {
@@ -1043,7 +1043,7 @@ class WorkshopViewModel(
             _uiState.update { state ->
                 state.copy(
                     settingsState = state.settingsState.copy(
-                        message = "请输入有效的下载与检查设置。",
+                        message = "Укажите допустимые параметры загрузки и проверки.",
                     ),
                 )
             }
@@ -1112,7 +1112,7 @@ class WorkshopViewModel(
                         searchResults = emptyList(),
                         isSearching = false,
                         searchRequestFailed = false,
-                        message = "输入游戏名，或直接填写 GameID。",
+                        message = "Введите название игры или укажите GameID.",
                     ),
                 )
             }
@@ -1142,7 +1142,7 @@ class WorkshopViewModel(
                             isSearching = false,
                             searchRequestFailed = false,
                             searchResults = results,
-                            message = if (results.isEmpty()) "没有找到支持创意工坊的游戏。" else null,
+                            message = if (results.isEmpty()) "Не найдено игр с поддержкой Workshop." else null,
                         ),
                     )
                 }
@@ -1154,7 +1154,7 @@ class WorkshopViewModel(
                             searchRequestFailed = true,
                             message = addGameRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "搜索游戏失败。",
+                                fallbackMessage = error.message ?: "Не удалось найти игру.",
                             ),
                         ),
                     )
@@ -1170,7 +1170,7 @@ class WorkshopViewModel(
             _uiState.update { state ->
                 state.copy(
                     addGameState = state.addGameState.copy(
-                        message = "GameID 必须是正整数。",
+                        message = "GameID должен быть положительным целым числом.",
                     ),
                 )
             }
@@ -1184,12 +1184,12 @@ class WorkshopViewModel(
                 }
             }.onSuccess { game ->
                 when {
-                    game == null -> showAddGameMessage("没有找到这个游戏。")
+                    game == null -> showAddGameMessage("Игра не найдена.")
                     !game.supportsWorkshop -> showAddGameMessage(
                         if (game.storeType.equals("video", ignoreCase = true)) {
-                            "这个 AppID 对应的是 Steam 视频条目，不是游戏，因此没有可加载的创意工坊。"
+                            "Этот AppID относится к видео в Steam, а не к игре. Workshop для него недоступен."
                         } else {
-                            "这个游戏当前没有公开 Steam 创意工坊。"
+                            "У этой игры нет публичной мастерской Steam."
                         },
                     )
                     else -> addGameAndOpen(game)
@@ -1198,7 +1198,7 @@ class WorkshopViewModel(
                 showAddGameMessage(
                     addGameRequestFailureMessage(
                         error = error,
-                        fallbackMessage = error.message ?: "加载游戏信息失败。",
+                        fallbackMessage = error.message ?: "Не удалось загрузить сведения об игре.",
                     ),
                 )
             }
@@ -1222,7 +1222,7 @@ class WorkshopViewModel(
                 val remaining = state.libraryGames.filterNot { it.appId == game.appId }
                 state.copy(
                     libraryGames = remaining,
-                    libraryMessage = if (remaining.isEmpty()) "游戏库还是空的，点右上角 + 添加支持创意工坊的游戏。" else null,
+                    libraryMessage = if (remaining.isEmpty()) "Список игр пуст. Нажмите «+» в правом верхнем углу, чтобы добавить игру с поддержкой Workshop." else null,
                 )
             }
         }
@@ -1261,7 +1261,7 @@ class WorkshopViewModel(
         }
         if (entry == null) {
             viewModelScope.launch {
-                _toastMessages.emit("这个模组还没有下载完成。")
+                _toastMessages.emit("Этот мод ещё не загружен.")
             }
             refreshModLibrary(showLoading = false)
             return
@@ -1343,7 +1343,7 @@ class WorkshopViewModel(
                                 isLoading = false,
                                 errorMessage = workshopRequestFailureMessage(
                                     error = error,
-                                    fallbackMessage = error.message ?: "加载更新日志失败。",
+                                    fallbackMessage = error.message ?: "Не удалось загрузить список изменений.",
                                 ),
                             ),
                         ),
@@ -1474,9 +1474,9 @@ class WorkshopViewModel(
                     nextState
                 }
                 persistedUpdateCheckState?.let(::persistModLibraryUpdateStateIfStable)
-                _toastMessages.emit("已将「${entry.itemTitle}」重命名为「$newTitle」。")
+                _toastMessages.emit("«${entry.itemTitle}» переименован в «$newTitle».")
             }.onFailure { error ->
-                _toastMessages.emit(error.message ?: "重命名模组失败。")
+                _toastMessages.emit(error.message ?: "Не удалось переименовать мод.")
                 refreshModLibrary(showLoading = false)
             }
         }
@@ -1496,9 +1496,9 @@ class WorkshopViewModel(
                 downloadCenterManager.clearExportedFilesForMod(entry)
                 _toastMessages.emit(
                     if (entry.isTrackingOnly) {
-                        "已从模组库移除 ${entry.itemTitle}。"
+                        "«${entry.itemTitle}» удалён из библиотеки модов."
                     } else {
-                        "已删除 ${entry.itemTitle} 的本地文件。"
+                        "Локальные файлы «${entry.itemTitle}» удалены."
                     },
                 )
                 var persistedUpdateCheckState: ModLibraryUpdateCheckState? = null
@@ -1512,7 +1512,7 @@ class WorkshopViewModel(
                 }
                 persistedUpdateCheckState?.let(::persistModLibraryUpdateStateIfStable)
             }.onFailure { error ->
-                _toastMessages.emit(error.message ?: "删除模组失败。")
+                _toastMessages.emit(error.message ?: "Не удалось удалить мод.")
                 refreshModLibrary(showLoading = false)
             }
         }
@@ -1664,7 +1664,7 @@ class WorkshopViewModel(
                             isLoading = false,
                             message = workshopRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "加载模组详情失败。",
+                                fallbackMessage = error.message ?: "Не удалось загрузить сведения о моде.",
                             ),
                             showConnectionErrorState = showConnectionErrorState,
                         )
@@ -1794,7 +1794,7 @@ class WorkshopViewModel(
                             isLoadingComments = false,
                             commentErrorMessage = workshopRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "加载评论失败。",
+                                fallbackMessage = error.message ?: "Не удалось загрузить комментарии.",
                             ),
                         )
                     }
@@ -1812,7 +1812,7 @@ class WorkshopViewModel(
         val description = detailState.detail?.description?.trim().orEmpty()
         if (description.isBlank()) {
             viewModelScope.launch {
-                _toastMessages.emit("当前没有可翻译的描述。")
+                _toastMessages.emit("Нет описания для перевода.")
             }
             return
         }
@@ -1854,7 +1854,7 @@ class WorkshopViewModel(
                     state.updateWorkshopItemDetailState(targetAppId, targetPublishedFileId) { current ->
                         current.copy(
                             isTranslatingDescription = false,
-                            translationErrorMessage = error.message ?: "翻译描述失败，请稍后重试。",
+                            translationErrorMessage = error.message ?: "Не удалось перевести описание. Попробуйте позже.",
                         )
                     }
                 }
@@ -1872,7 +1872,7 @@ class WorkshopViewModel(
         val description = selectedEntry.description.trim()
         if (description.isBlank()) {
             viewModelScope.launch {
-                _toastMessages.emit("当前没有可翻译的简介。")
+                _toastMessages.emit("Нет текста для перевода.")
             }
             return
         }
@@ -1930,7 +1930,7 @@ class WorkshopViewModel(
                         modLibraryState = state.modLibraryState.copy(
                             detailDescriptionTranslation = state.modLibraryState.detailDescriptionTranslation.copy(
                                 isTranslatingDescription = false,
-                                translationErrorMessage = error.message ?: "翻译简介失败，请稍后重试。",
+                                translationErrorMessage = error.message ?: "Не удалось перевести текст. Попробуйте позже.",
                             ),
                         ),
                     )
@@ -1970,13 +1970,13 @@ class WorkshopViewModel(
     ): String? =
         when {
             credentials.appId.isBlank() && credentials.apiKey.isBlank() ->
-                "未填写百度大模型文本翻译的 AppID 和 API Key。"
+                "Не указаны AppID и API Key для Baidu AI Text Translation."
 
             credentials.appId.isBlank() ->
-                "未填写百度大模型文本翻译的 AppID。"
+                "Не указан AppID для Baidu AI Text Translation."
 
             credentials.apiKey.isBlank() ->
-                "未填写百度大模型文本翻译的 API Key。"
+                "Не указан API Key для Baidu AI Text Translation."
 
             else -> null
         }
@@ -2085,7 +2085,7 @@ class WorkshopViewModel(
                 group.matches(item.appId, item.publishedFileId)
             }
             if (isAlreadyInLibrary) {
-                _toastMessages.emit("该模组已经在模组库中。")
+                _toastMessages.emit("Этот мод уже есть в библиотеке.")
                 return@launch
             }
 
@@ -2129,9 +2129,9 @@ class WorkshopViewModel(
                     nextState
                 }
                 persistedUpdateCheckState?.let(::persistModLibraryUpdateStateIfStable)
-                _toastMessages.emit("已将 ${item.title} 添加到模组库。")
+                _toastMessages.emit("«${item.title}» добавлен в библиотеку модов.")
             }.onFailure { error ->
-                _toastMessages.emit(error.message ?: "添加到模组库失败。")
+                _toastMessages.emit(error.message ?: "Не удалось добавить мод в библиотеку.")
                 refreshModLibrary(showLoading = false)
             }
         }
@@ -2144,7 +2144,7 @@ class WorkshopViewModel(
         }
         if (steamAuthRepository.activeAccountRequiresReauthentication()) {
             viewModelScope.launch {
-                _toastMessages.emit("当前 Steam 账号需要重新认证，新的下载任务暂时不能开始。")
+                _toastMessages.emit("Необходимо повторно авторизоваться в Steam. Новые задачи загрузки пока недоступны.")
             }
             return false
         }
@@ -2175,9 +2175,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (enqueuedCount == 1) {
-                    "已开始下载，可在下载中心查看进度。"
+                    "Загрузка началась. Следите за ходом в разделе «Загрузки»."
                 } else {
-                    "已开始 $enqueuedCount 个下载任务，可在下载中心查看进度。"
+                    "Начато загрузок: $enqueuedCount. Следите за ходом в разделе «Загрузки»."
                 },
             )
         }
@@ -2357,7 +2357,7 @@ class WorkshopViewModel(
                         isLibraryLoading = false,
                         libraryError = null,
                         libraryMessage = if (games.isEmpty()) {
-                            "游戏库还是空的，点右上角 + 添加支持创意工坊的游戏。"
+                            "Список игр пуст. Нажмите «+» в правом верхнем углу, чтобы добавить игру с поддержкой Workshop."
                         } else {
                             null
                         },
@@ -2371,7 +2371,7 @@ class WorkshopViewModel(
                             isLibraryLoading = false,
                             libraryError = if (currentGames.isEmpty()) {
                                 LibraryErrorUiState(
-                                    reason = "加载游戏库超时。",
+                                    reason = "Истекло время ожидания загрузки списка игр.",
                                     showAcceleratorHint = true,
                                 )
                             } else {
@@ -2380,7 +2380,7 @@ class WorkshopViewModel(
                             libraryMessage = if (currentGames.isEmpty()) {
                                 null
                             } else {
-                                "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。"
+                                "Похоже, ваша сеть не поддерживает прямое подключение к Steam Workshop. Включите ускоритель или VPN и попробуйте снова."
                             },
                         )
                     }
@@ -2392,7 +2392,7 @@ class WorkshopViewModel(
                         isLibraryLoading = false,
                         libraryError = if (currentGames.isEmpty()) {
                             LibraryErrorUiState(
-                                reason = error.message ?: "加载游戏库失败。",
+                                reason = error.message ?: "Не удалось загрузить список игр.",
                                 showAcceleratorHint = true,
                             )
                         } else {
@@ -2401,7 +2401,7 @@ class WorkshopViewModel(
                         libraryMessage = if (currentGames.isEmpty()) {
                             null
                         } else {
-                            error.message ?: "加载游戏库失败。"
+                            error.message ?: "Не удалось загрузить список игр."
                         },
                     )
                 }
@@ -2442,7 +2442,7 @@ class WorkshopViewModel(
                     state.copy(
                         modLibraryState = state.modLibraryState.copy(
                             isLoading = false,
-                            errorMessage = error.message ?: "同步模组库失败。",
+                            errorMessage = error.message ?: "Не удалось синхронизировать библиотеку модов.",
                             message = if (state.modLibraryState.items.isEmpty()) null else state.modLibraryState.message,
                         ),
                     )
@@ -2483,7 +2483,7 @@ class WorkshopViewModel(
                             isLoadingFeatured = false,
                             featuredErrorMessage = addGameRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "加载热门工坊游戏失败。",
+                                fallbackMessage = error.message ?: "Не удалось загрузить популярные игры Workshop.",
                             ),
                         ),
                     )
@@ -2550,7 +2550,7 @@ class WorkshopViewModel(
                             isLoadingMore = false,
                             hasNextPage = result.hasNextPage,
                             page = result.page,
-                            message = if (nextItems.isEmpty()) "这个游戏的当前筛选结果里没有模组。" else null,
+                            message = if (nextItems.isEmpty()) "Для этой игры по текущим фильтрам моды не найдены." else null,
                             showConnectionErrorState = false,
                             retryLoadMoreOnError = false,
                         ),
@@ -2572,7 +2572,7 @@ class WorkshopViewModel(
                             isLoadingMore = false,
                             message = workshopRequestFailureMessage(
                                 error = error,
-                                fallbackMessage = error.message ?: "加载创意工坊失败。",
+                                fallbackMessage = error.message ?: "Не удалось загрузить Steam Workshop.",
                             ),
                             showConnectionErrorState = showConnectionErrorState,
                             retryLoadMoreOnError = append && showConnectionErrorState,
@@ -2588,7 +2588,7 @@ class WorkshopViewModel(
         openAfterAdd: Boolean = true,
     ) {
         libraryRepository.addGame(game)
-        _toastMessages.emit("已添加 ${game.name}。")
+        _toastMessages.emit("Игра «${game.name}» добавлена.")
         _uiState.update { state ->
             val updatedLibrary = (state.libraryGames + game).distinctBy(SteamGame::appId)
             state.copy(
@@ -2613,7 +2613,7 @@ class WorkshopViewModel(
     ): Boolean {
         if (steamAuthRepository.activeAccountRequiresReauthentication()) {
             viewModelScope.launch {
-                _toastMessages.emit("当前 Steam 账号需要重新认证，新的下载任务暂时不能开始。")
+                _toastMessages.emit("Необходимо повторно авторизоваться в Steam. Новые задачи загрузки пока недоступны.")
             }
             return false
         }
@@ -2638,9 +2638,9 @@ class WorkshopViewModel(
         viewModelScope.launch {
             _toastMessages.emit(
                 if (enqueuedCount == 1) {
-                    "已开始下载，可在下载中心查看进度。"
+                    "Загрузка началась. Следите за ходом в разделе «Загрузки»."
                 } else {
-                    "已开始 $enqueuedCount 个下载任务，可在下载中心查看进度。"
+                    "Начато загрузок: $enqueuedCount. Следите за ходом в разделе «Загрузки»."
                 },
             )
         }
@@ -2722,7 +2722,7 @@ class WorkshopViewModel(
                 )
             }.getOrElse { error ->
                 UpdateCheckExecutionResult.Failure(
-                    errorSummary = error.message ?: "检查更新失败。",
+                    errorSummary = error.message ?: "Не удалось проверить обновления.",
                 )
             }
 
@@ -2760,8 +2760,8 @@ class WorkshopViewModel(
         )
 
         return when (decision.message) {
-            UpdateUiMessage.LATEST -> "当前已是最新版本。"
-            UpdateUiMessage.FAILURE -> "检查更新失败。"
+            UpdateUiMessage.LATEST -> "Установлена последняя версия."
+            UpdateUiMessage.FAILURE -> "Не удалось проверить обновления."
             null -> null
         }
     }
@@ -2785,8 +2785,8 @@ class WorkshopViewModel(
         )
 
         return when (decision.message) {
-            UpdateUiMessage.FAILURE -> "检查更新失败：${result.errorSummary}"
-            UpdateUiMessage.LATEST -> "当前已是最新版本。"
+            UpdateUiMessage.FAILURE -> "Не удалось проверить обновления: ${result.errorSummary}"
+            UpdateUiMessage.LATEST -> "Установлена последняя версия."
             null -> null
         }
     }
@@ -2802,7 +2802,7 @@ class WorkshopViewModel(
             .map { source ->
                 UpdateDownloadOptionState(
                     label = if (source == UpdateSource.OFFICIAL) {
-                        "GitHub Release（直链）"
+                        "GitHub Release (прямая ссылка)"
                     } else {
                         source.displayName
                     },
@@ -2813,9 +2813,9 @@ class WorkshopViewModel(
         return UpdatePromptState(
             currentVersion = BuildConfig.VERSION_NAME,
             latestVersion = release.normalizedVersion,
-            publishedAtText = release.publishedAtDisplayText.ifBlank { "未知" },
+            publishedAtText = release.publishedAtDisplayText.ifBlank { "Неизвестно" },
             downloadSourceDisplayName = resolvedDownload.source.displayName,
-            notesText = release.notesText.ifBlank { "暂无更新说明。" },
+            notesText = release.notesText.ifBlank { "Описание обновления отсутствует." },
             downloadUrl = resolvedDownload.resolvedUrl,
             defaultDownloadSourceId = resolvedDownload.source.id,
             downloadOptions = downloadOptions,
@@ -2975,7 +2975,7 @@ class WorkshopViewModel(
                 )
                 finishSteamLoginAttempt("UI: Steam login flow finished successfully.")
                 syncSteamAuthState(
-                    message = "已登录 ${step.account.accountName}。",
+                    message = "Вход выполнен: ${step.account.accountName}.",
                     loginDialogState = null,
                 )
                 primeSteamWebSessionAsync(force = true)
@@ -3282,7 +3282,7 @@ class WorkshopViewModel(
                                 steamAuthState = state.settingsState.steamAuthState.copy(
                                     loginDialogState = dialog.copy(
                                         isPollingConfirmation = false,
-                                        errorMessage = error.message ?: "Steam 登录失败。",
+                                        errorMessage = error.message ?: "Не удалось войти в Steam.",
                                     ),
                                 ),
                             ),
@@ -3313,25 +3313,25 @@ class WorkshopViewModel(
     private fun buildUpdateStatusSummary(): String {
         val lastCheckedAtMs = settingsRepository.getLastUpdateCheckAtMs()
         if (lastCheckedAtMs <= 0L) {
-            return "尚未执行过更新检查。"
+            return "Обновления ещё не проверялись."
         }
 
         val lines = mutableListOf<String>()
-        lines += "最近检查：${formatUpdateCheckTime(lastCheckedAtMs)}"
+        lines += "Последняя проверка: ${formatUpdateCheckTime(lastCheckedAtMs)}"
 
         val remoteTag = settingsRepository.getLastKnownRemoteTag()
         if (!remoteTag.isNullOrBlank()) {
-            lines += "远端版本：$remoteTag"
+            lines += "Версия в репозитории: $remoteTag"
         }
 
         val metadataSource = resolveUpdateSourceDisplayName(settingsRepository.getLastSuccessfulMetadataSourceId())
         if (metadataSource != null) {
-            lines += "元数据来源：$metadataSource"
+            lines += "Источник метаданных: $metadataSource"
         }
 
         val errorSummary = settingsRepository.getLastUpdateErrorSummary()
         if (!errorSummary.isNullOrBlank()) {
-            lines += "结果：检查失败"
+            lines += "Результат: ошибка проверки"
             lines += errorSummary
             return lines.joinToString("\n")
         }
@@ -3339,15 +3339,15 @@ class WorkshopViewModel(
         val hasUpdate = !remoteTag.isNullOrBlank() &&
             WorkshopUpdateVersioning.isRemoteNewer(BuildConfig.VERSION_NAME, remoteTag)
         lines += if (hasUpdate) {
-            "结果：发现新版本"
+            "Результат: доступна новая версия"
         } else {
-            "结果：当前已是最新版本"
+            "Результат: установлена последняя версия"
         }
 
         if (hasUpdate) {
             val downloadSource = resolveUpdateSourceDisplayName(settingsRepository.getLastSuccessfulDownloadSourceId())
             if (downloadSource != null) {
-                lines += "下载来源：$downloadSource"
+                lines += "Источник загрузки: $downloadSource"
             }
         }
 
@@ -3471,7 +3471,7 @@ class WorkshopViewModel(
                 isLoading = isLoading,
                 errorMessage = errorMessage,
                 message = if (groupedEntries.isEmpty()) {
-                    "模组库还是空的，下载一个模组后会自动同步到这里。"
+                    "Библиотека модов пуста. Загруженные моды будут автоматически добавляться сюда."
                 } else {
                     null
                 },
@@ -3501,11 +3501,11 @@ class WorkshopViewModel(
         private const val WORKSHOP_COMMENTS_TIMEOUT_MS = DEFAULT_HTTP_TIMEOUT_SECONDS * 1_000L
         private const val WORKSHOP_ITEMS_PER_PAGE = 30
         private const val STEAM_WEB_SESSION_USER_AGENT = "WorkshopOnAndroid/1.0"
-        private const val REQUEST_TIMEOUT_MESSAGE = "加载超时，请开启加速器或科学上网后重试。"
+        private const val REQUEST_TIMEOUT_MESSAGE = "Истекло время ожидания. Включите ускоритель или VPN и попробуйте снова."
         private const val WORKSHOP_CONNECTION_FAILURE_MESSAGE =
-            "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。"
+            "Похоже, ваша сеть не поддерживает прямое подключение к Steam Workshop. Включите ускоритель или VPN и попробуйте снова."
         private const val STEAM_DIRECT_ACCESS_FALLBACK_DIALOG_MESSAGE =
-            "社区加速线路暂时不可用，本次请求已回退到 Steam 原始链路。\n\n其他加速线路不受影响，稍后会自动重试；若持续失败，请尝试切换网络或使用加速器。"
+            "Маршрут через ускоритель Steam Community временно недоступен. Этот запрос выполнен через исходное подключение Steam.\n\nОстальные маршруты работают; повторная попытка будет выполнена позже. Если проблема сохраняется, смените сеть или используйте ускоритель."
 
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
@@ -3649,7 +3649,7 @@ private fun top.apricityx.workshop.data.WorkshopItemDetail.shouldLoadWorkshopCom
 private fun top.apricityx.workshop.data.WorkshopItemDetail.commentUnavailableMessage(): String? =
     when {
         commentCount == 0L -> null
-        commentThreadContext == null -> "暂时无法读取评论内容，你可以直接在 Steam 中打开对应评论页查看。"
+        commentThreadContext == null -> "Не удалось загрузить комментарии. Откройте страницу комментариев в Steam."
         else -> null
     }
 

@@ -17,7 +17,7 @@ object WorkshopFileOpenManager {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
 
-        return Intent.createChooser(viewIntent, "打开文件").apply {
+        return Intent.createChooser(viewIntent, "Открыть файл").apply {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     }

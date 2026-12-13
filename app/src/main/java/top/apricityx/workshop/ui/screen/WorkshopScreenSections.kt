@@ -185,14 +185,14 @@ private fun WorkshopDialogs(
     if (state.showUsageNoticeDialog) {
         WorkshopDialog(
             onDismissRequest = {},
-            title = { Text("使用须知") },
+            title = { Text("Важно") },
             buttons = {
                 WorkshopButton(onClick = actions.onDismissUsageNotice) {
-                    Text("我知道了")
+                    Text("Понятно")
                 }
             },
         ) {
-            Text("欢迎使用创意工坊下载器！如果出现模组无法正常浏览或正常下载的问题，请自备加速器加速 steam 或者使用科学上网。")
+            Text("Добро пожаловать в загрузчик Steam Workshop! Если моды не открываются или не загружаются, попробуйте подключиться через VPN или ускоритель Steam.")
         }
         return
     }
@@ -201,10 +201,10 @@ private fun WorkshopDialogs(
     if (steamDirectAccessFallbackDialogState != null) {
         WorkshopDialog(
             onDismissRequest = actions.onDismissSteamDirectAccessFallbackDialog,
-            title = { Text("Steam 加速链路不可用") },
+            title = { Text("Ускоренное подключение к Steam недоступно") },
             buttons = {
                 WorkshopButton(onClick = actions.onDismissSteamDirectAccessFallbackDialog) {
-                    Text("我知道了")
+                    Text("Понятно")
                 }
             },
         ) {
@@ -256,7 +256,7 @@ private fun WorkshopDialogs(
                     downloadMenuExpanded = false
                     showDownloadChoiceDialog = false
                 },
-                title = { Text("选择下载方式") },
+                title = { Text("Выберите способ загрузки") },
                 buttons = {
                     WorkshopOutlinedButton(
                         onClick = {
@@ -266,7 +266,7 @@ private fun WorkshopDialogs(
                             actions.onDismissUpdatePrompt()
                         },
                     ) {
-                        Text("夸克下载")
+                        Text("Скачать через Quark")
                     }
                     WorkshopButton(
                         onClick = {
@@ -277,7 +277,7 @@ private fun WorkshopDialogs(
                             actions.onDismissUpdatePrompt()
                         },
                     ) {
-                        Text("直链下载")
+                        Text("Скачать по прямой ссылке")
                     }
                 },
             ) {
@@ -286,11 +286,11 @@ private fun WorkshopDialogs(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        text = "直链下载将从 GitHub Release 进行下载，不一定会有稳定的速度。如果想要支持开发，可以使用夸克下载。开发者会从每一次转存获得收益😋",
+                        text = "Файл будет загружен из GitHub Release; скорость может быть нестабильной. Чтобы поддержать разработку, выберите Quark — разработчик получает небольшой доход от каждой копии.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Text(
-                        text = "下载源",
+                        text = "Источник загрузки",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Box(modifier = Modifier.fillMaxWidth()) {
@@ -336,15 +336,15 @@ private fun WorkshopDialogs(
         } else {
         WorkshopDialog(
             onDismissRequest = actions.onDismissUpdatePrompt,
-            title = { Text("发现新版本") },
+            title = { Text("Доступна новая версия") },
             buttons = {
                 WorkshopOutlinedButton(onClick = actions.onDismissUpdatePrompt) {
-                    Text("稍后")
+                    Text("Позже")
                 }
                 WorkshopButton(
                     onClick = { showDownloadChoiceDialog = true },
                 ) {
-                    Text("前往下载")
+                    Text("Скачать")
                 }
             },
         ) {
@@ -354,12 +354,12 @@ private fun WorkshopDialogs(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text("当前版本：${updatePrompt.currentVersion}")
-                Text("最新版本：${updatePrompt.latestVersion}")
-                Text("发布日期：${updatePrompt.publishedAtText}")
-                Text("下载来源：${updatePrompt.downloadSourceDisplayName}")
+                Text("Текущая версия: ${updatePrompt.currentVersion}")
+                Text("Последняя версия: ${updatePrompt.latestVersion}")
+                Text("Дата выпуска: ${updatePrompt.publishedAtText}")
+                Text("Источник загрузки: ${updatePrompt.downloadSourceDisplayName}")
                 SimpleMarkdownCard(
-                    title = "更新说明",
+                    title = "Описание обновления",
                     markdown = updatePrompt.notesText,
                 )
             }
@@ -371,26 +371,26 @@ private fun WorkshopDialogs(
         val trimmedRenameTitle = state.renameModTitleInput.trim()
         WorkshopDialog(
             onDismissRequest = actions.onDismissRenameMod,
-            title = { Text("重命名模组") },
+            title = { Text("Переименовать мод") },
             buttons = {
                 WorkshopOutlinedButton(onClick = actions.onDismissRenameMod) {
-                    Text("取消")
+                    Text("Отмена")
                 }
                 WorkshopButton(
                     onClick = actions.onConfirmRenameMod,
                     enabled = trimmedRenameTitle.isNotBlank(),
                 ) {
-                    Text("保存")
+                    Text("Сохранить")
                 }
             },
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("只修改应用内显示名称，不会重命名已经导出的文件。")
+                Text("Изменится только название в приложении. Уже экспортированные файлы переименованы не будут.")
                 WorkshopOutlinedTextField(
                     value = state.renameModTitleInput,
                     onValueChange = actions.onUpdateRenameModTitleInput,
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("模组名称") },
+                    label = { Text("Название мода") },
                     singleLine = true,
                 )
             }
@@ -400,17 +400,17 @@ private fun WorkshopDialogs(
     if (pendingRemoveGame != null && state.currentScreen == WorkshopScreenDestination.GameLibrary) {
         WorkshopDialog(
             onDismissRequest = actions.onDismissRemoveGame,
-            title = { Text("移出游戏库") },
+            title = { Text("Убрать из списка игр") },
             buttons = {
                 WorkshopOutlinedButton(onClick = actions.onDismissRemoveGame) {
-                    Text("取消")
+                    Text("Отмена")
                 }
                 WorkshopOutlinedButton(onClick = actions.onConfirmRemoveGame) {
-                    Text("确定")
+                    Text("Подтвердить")
                 }
             },
         ) {
-            Text("确定要移除「${pendingRemoveGame.name}」吗？")
+            Text("Убрать «${pendingRemoveGame.name}»?")
         }
     }
 
@@ -420,26 +420,26 @@ private fun WorkshopDialogs(
             title = {
                 Text(
                     if (pendingRemoveMod.isTrackingOnly) {
-                        "从模组库移除"
+                        "Убрать из библиотеки модов"
                     } else {
-                        "删除本地模组"
+                        "Удалить локальный мод"
                     },
                 )
             },
             buttons = {
                 WorkshopOutlinedButton(onClick = actions.onDismissRemoveMod) {
-                    Text("取消")
+                    Text("Отмена")
                 }
                 WorkshopOutlinedButton(onClick = actions.onConfirmRemoveMod) {
-                    Text("确定")
+                    Text("Подтвердить")
                 }
             },
         ) {
             Text(
                 if (pendingRemoveMod.isTrackingOnly) {
-                    "确定要从模组库移除「${pendingRemoveMod.itemTitle}」吗？移除后将不再继续为它检查更新。"
+                    "Убрать «${pendingRemoveMod.itemTitle}» из библиотеки модов? Проверка обновлений для него будет отключена."
                 } else {
-                    "确定要删除「${pendingRemoveMod.itemTitle}」的 ${pendingRemoveMod.versionLabel()} 本地文件吗？下载历史会保留。"
+                    "Удалить локальные файлы «${pendingRemoveMod.itemTitle}» версии ${pendingRemoveMod.versionLabel()}? История загрузок сохранится."
                 },
             )
         }
@@ -709,20 +709,20 @@ private fun WorkshopUiState.titleForScreen(
     selectedMod: DownloadedModGroup?,
 ): String =
     when (currentScreen) {
-        WorkshopScreenDestination.GameLibrary -> "游戏库"
-        WorkshopScreenDestination.ModLibrary -> "模组库"
-        WorkshopScreenDestination.AddGame -> "添加游戏"
-        WorkshopScreenDestination.GameWorkshop -> gameWorkshopState?.game?.name ?: "创意工坊"
+        WorkshopScreenDestination.GameLibrary -> "Игры"
+        WorkshopScreenDestination.ModLibrary -> "Моды"
+        WorkshopScreenDestination.AddGame -> "Добавить игру"
+        WorkshopScreenDestination.GameWorkshop -> gameWorkshopState?.game?.name ?: "Steam Workshop"
         WorkshopScreenDestination.WorkshopItemDetail ->
             workshopItemDetailState?.detail?.title
                 ?: workshopItemDetailState?.item?.title
-                ?: "模组详情"
+                ?: "Сведения о моде"
 
-        WorkshopScreenDestination.ModDetail -> selectedMod?.itemTitle ?: "模组详情"
-        WorkshopScreenDestination.DownloadCenter -> "下载中心"
-        WorkshopScreenDestination.DownloadTaskDetail -> selectedTask?.itemTitle ?: "任务详情"
-        WorkshopScreenDestination.Settings -> "设置"
-        WorkshopScreenDestination.BaiduTranslationApiKey -> "百度大模型翻译配置"
+        WorkshopScreenDestination.ModDetail -> selectedMod?.itemTitle ?: "Сведения о моде"
+        WorkshopScreenDestination.DownloadCenter -> "Загрузки"
+        WorkshopScreenDestination.DownloadTaskDetail -> selectedTask?.itemTitle ?: "Сведения о задаче"
+        WorkshopScreenDestination.Settings -> "Настройки"
+        WorkshopScreenDestination.BaiduTranslationApiKey -> "Настройка перевода Baidu AI"
     }
 
 private const val baiduApiKeyGuideUrl = "https://fanyi-api.baidu.com/product/13"
@@ -786,7 +786,7 @@ private fun LegacyWorkshopTopBar(
                     IconButton(onClick = actions.onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "返回",
+                            contentDescription = "Назад",
                         )
                     }
                 }
@@ -805,7 +805,7 @@ private fun LegacyWorkshopTopBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Download,
-                                contentDescription = "下载中心",
+                                contentDescription = "Загрузки",
                             )
                         }
                     }
@@ -815,7 +815,7 @@ private fun LegacyWorkshopTopBar(
                     IconButton(onClick = actions.onNavigateToAddGame) {
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = "添加游戏",
+                            contentDescription = "Добавить игру",
                         )
                     }
                 }
@@ -849,7 +849,7 @@ private fun LegacyWorkshopTopBar(
                     IconButton(onClick = actions.onNavigateToSettings) {
                         Icon(
                             imageVector = Icons.Default.Settings,
-                            contentDescription = "设置",
+                            contentDescription = "Настройки",
                         )
                     }
                 }
@@ -890,7 +890,7 @@ private fun WorkshopLiquidTopBar(
                 WorkshopLiquidTopBarActionButton(
                     onClick = actions.onNavigateBack,
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "返回",
+                    contentDescription = "Назад",
                 )
             }
 
@@ -917,7 +917,7 @@ private fun WorkshopLiquidTopBar(
                     WorkshopLiquidTopBarActionButton(
                         onClick = actions.onNavigateToDownloadCenter,
                         imageVector = Icons.Default.Download,
-                        contentDescription = "下载中心",
+                        contentDescription = "Загрузки",
                         badgeCount = state.downloadCenterState.activeCount,
                     )
                 }
@@ -926,7 +926,7 @@ private fun WorkshopLiquidTopBar(
                     WorkshopLiquidTopBarActionButton(
                         onClick = actions.onNavigateToAddGame,
                         imageVector = Icons.Default.Add,
-                        contentDescription = "添加游戏",
+                        contentDescription = "Добавить игру",
                     )
                 }
 
@@ -956,7 +956,7 @@ private fun WorkshopLiquidTopBar(
                     WorkshopLiquidTopBarActionButton(
                         onClick = actions.onNavigateToSettings,
                         imageVector = Icons.Default.Settings,
-                        contentDescription = "设置",
+                        contentDescription = "Настройки",
                     )
                 }
             }
@@ -973,7 +973,7 @@ private fun LegacyGameWorkshopMoreMenuButton(
         IconButton(onClick = actions.onToggleGameWorkshopMoreActions) {
             Icon(
                 imageVector = Icons.Default.MoreVert,
-                contentDescription = "更多",
+                contentDescription = "Ещё",
             )
         }
         GameWorkshopMoreDropdownMenu(
@@ -992,7 +992,7 @@ private fun LiquidGameWorkshopMoreMenuButton(
         WorkshopLiquidTopBarActionButton(
             onClick = actions.onToggleGameWorkshopMoreActions,
             imageVector = Icons.Default.MoreVert,
-            contentDescription = "更多",
+            contentDescription = "Ещё",
         )
         GameWorkshopMoreDropdownMenu(
             expanded = expanded,
@@ -1095,7 +1095,7 @@ private fun BoxScope.GameWorkshopMoreDropdownMenu(
         onDismissRequest = actions.onDismissGameWorkshopMoreActions,
     ) {
         WorkshopPopupMenuItem(
-            text = { Text("刷新列表") },
+            text = { Text("Обновить список") },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Refresh,
@@ -1108,7 +1108,7 @@ private fun BoxScope.GameWorkshopMoreDropdownMenu(
             },
         )
         WorkshopPopupMenuItem(
-            text = { Text("ID 下载") },
+            text = { Text("Загрузка по ID") },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Download,
@@ -1120,7 +1120,7 @@ private fun BoxScope.GameWorkshopMoreDropdownMenu(
             },
         )
         WorkshopPopupMenuItem(
-            text = { Text("设置") },
+            text = { Text("Настройки") },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Settings,
@@ -1154,7 +1154,7 @@ private fun LegacyWorkshopBottomBar(
                         contentDescription = null,
                     )
                 },
-                label = { Text("游戏库") },
+                label = { Text("Игры") },
                 modifier = Modifier.testTag("gameLibraryTab"),
             )
             NavigationBarItem(
@@ -1166,7 +1166,7 @@ private fun LegacyWorkshopBottomBar(
                         contentDescription = null,
                     )
                 },
-                label = { Text("模组库") },
+                label = { Text("Моды") },
                 modifier = Modifier.testTag("modLibraryTab"),
             )
         }
@@ -1233,7 +1233,7 @@ private fun WorkshopLiquidBottomBar(
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = "游戏库",
+                    text = "Игры",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -1253,7 +1253,7 @@ private fun WorkshopLiquidBottomBar(
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = "模组库",
+                    text = "Моды",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )

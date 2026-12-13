@@ -57,13 +57,13 @@ fun DownloadCenterScreen(
     ) {
         item {
             ScreenSummaryCard(
-                title = "下载中心",
-                subtitle = "这里保留下载任务的状态、进度和日志；已导出的文件统一到模组库管理。",
+                title = "Загрузки",
+                subtitle = "Здесь доступны статусы, ход загрузки и журналы задач. Экспортированные файлы находятся в библиотеке модов.",
                 metrics = listOf(
-                    "运行中 ${state.runningCount}",
-                    "排队 ${state.queuedCount}",
-                    "暂停 ${state.pausedCount}",
-                    "历史 ${state.finishedCount}",
+                    "Выполняется: ${state.runningCount}",
+                    "В очереди: ${state.queuedCount}",
+                    "Приостановлено: ${state.pausedCount}",
+                    "Завершено: ${state.finishedCount}",
                 ),
             )
         }
@@ -71,16 +71,16 @@ fun DownloadCenterScreen(
         if (state.tasks.isEmpty()) {
             item {
                 WorkshopCenteredState(
-                    title = "下载中心还是空的",
-                    message = "去创意工坊里选择模组后，任务会出现在这里。",
+                    title = "Список загрузок пуст",
+                    message = "Выберите мод в Steam Workshop — задача появится здесь.",
                 )
             }
         } else {
             if (state.activeTasks.isNotEmpty()) {
                 item {
                     SectionHeading(
-                        title = "正在进行",
-                        subtitle = "包含运行中、排队中和已暂停的任务。",
+                        title = "Активные",
+                        subtitle = "Выполняющиеся, ожидающие и приостановленные задачи.",
                     )
                 }
 
@@ -96,8 +96,8 @@ fun DownloadCenterScreen(
             if (state.historyTasks.isNotEmpty()) {
                 item {
                     SectionHeading(
-                        title = "历史记录",
-                        subtitle = "已完成或失败的任务会保留在这里，方便查看状态和日志。",
+                        title = "История",
+                        subtitle = "Завершённые и неудачные задачи сохраняются здесь вместе со статусом и журналом.",
                     )
                 }
 

@@ -51,7 +51,7 @@ data class SteamAccountsSnapshot(
 
 data class SteamDownloadBinding(
     val accountId: String? = null,
-    val accountName: String = "匿名",
+    val accountName: String = "Без входа",
 )
 
 sealed interface SteamSignInStep {
@@ -237,7 +237,7 @@ class SteamAuthRepository(context: Context) {
         pendingReplaceAccountId = null
 
         val steamId = parseSteamJwtInfo(refreshToken).steamId
-            ?: throw IOException("无法解析 Steam Refresh Token，请确认粘贴的是完整令牌。")
+            ?: throw IOException("Не удалось разобрать Steam Refresh Token. Убедитесь, что вставлен полный токен.")
         debugLogger.log("Repository: parsed Steam refresh token steamId=$steamId.")
         val state = loadState()
         val existing = state.accounts.firstOrNull {

@@ -13,7 +13,7 @@ class DownloadFailureMessageFormatterTest {
             ownershipStatus = SteamAppOwnershipStatus.Unknown,
         )
 
-        assertThat(message).isEqualTo("Steam CDN 返回 401，该内容可能需要登录购买过游戏的 Steam 账号才能下载。")
+        assertThat(message).isEqualTo("Steam CDN вернул ошибку 401. Возможно, для загрузки необходимо войти в Steam-аккаунт, купивший эту игру.")
     }
 
     @Test
@@ -26,7 +26,7 @@ class DownloadFailureMessageFormatterTest {
         )
 
         assertThat(message).isEqualTo(
-            "Steam CDN 返回 401，当前绑定账号未检测到拥有《Wallpaper Engine》，该内容可能需要登录购买过游戏的 Steam 账号才能下载。",
+            "Steam CDN вернул ошибку 401. Не удалось подтвердить, что привязанный аккаунт владеет игрой «Wallpaper Engine». Возможно, для загрузки нужен аккаунт, купивший игру.",
         )
     }
 

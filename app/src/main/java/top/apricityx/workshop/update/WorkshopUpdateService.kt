@@ -33,7 +33,7 @@ internal class WorkshopUpdateService(
         currentVersion: String,
         preferredUserSource: UpdateSource,
     ): UpdateCheckExecutionResult = withContext(Dispatchers.IO) {
-        var lastErrorSummary = "无法连接任何更新源。"
+        var lastErrorSummary = "Не удалось подключиться ни к одному источнику обновлений."
         var successfulMetadataSource: UpdateSource? = null
         var releaseInfo: UpdateReleaseInfo? = null
 
@@ -42,7 +42,7 @@ internal class WorkshopUpdateService(
             try {
                 val responseText = requestText(requestUrl)
                 val parsed = parseLatestRelease(responseText)
-                    ?: throw IOException("更新元数据格式无效。")
+                    ?: throw IOException("Некорректный формат метаданных обновления.")
                 successfulMetadataSource = source
                 releaseInfo = parsed
                 break
@@ -80,7 +80,7 @@ internal class WorkshopUpdateService(
         )
         if (downloadResolution == null) {
             return@withContext UpdateCheckExecutionResult.Failure(
-                errorSummary = "无法解析可访问的 APK 下载地址。",
+                errorSummary = "Не удалось получить доступную ссылку для загрузки APK.",
                 release = release,
                 metadataSource = metadataSource,
             )

@@ -39,9 +39,9 @@ fun formatModVersionLabel(
     versionId: String,
     updatedAtMillis: Long?,
 ): String =
-    updatedAtMillis?.let { "工坊更新 ${formatModVersionTimestamp(it)}" }
+    updatedAtMillis?.let { "Обновление Workshop ${formatModVersionTimestamp(it)}" }
         ?: if (normalizeModVersionId(versionId) == LEGACY_MOD_VERSION_ID) {
-            "旧版导入"
+            "Импортировано из старой версии"
         } else {
             versionId
         }

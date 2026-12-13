@@ -52,12 +52,12 @@ fun BaiduTranslationApiKeyScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         WorkshopPanelCard {
-            Text("百度大模型文本翻译凭据", style = MaterialTheme.typography.titleLarge)
+            Text("Данные Baidu AI Text Translation", style = MaterialTheme.typography.titleLarge)
             Text(
                 text = if (state.hasSavedCredentials) {
-                    "当前已经保存过完整凭据。修改后点保存会覆盖原值；清空后保存可移除本地配置。"
+                    "Полные данные уже сохранены. Нажмите «Сохранить», чтобы заменить их, или очистите поля и сохраните, чтобы удалить локальные данные."
                 } else {
-                    "需要同时填写百度大模型文本翻译的 AppID 和 API Key。留空后保存会清除对应本地配置。"
+                    "Укажите AppID и API Key для Baidu AI Text Translation. Если сохранить пустые поля, сохранённые данные будут удалены."
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -86,7 +86,7 @@ fun BaiduTranslationApiKeyScreen(
                 onClick = onSave,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("保存")
+                Text("Сохранить")
             }
 
             WorkshopOutlinedButton(
@@ -101,15 +101,15 @@ fun BaiduTranslationApiKeyScreen(
                             .padding(end = 8.dp),
                         strokeWidth = 2.dp,
                     )
-                    Text("正在测试翻译…")
+                    Text("Проверка перевода…")
                 } else {
-                    Text("测试翻译")
+                    Text("Проверить перевод")
                 }
             }
         }
 
         WorkshopPanelCard {
-            Text("示例文本", style = MaterialTheme.typography.titleMedium)
+            Text("Исходный текст", style = MaterialTheme.typography.titleMedium)
             Text(
                 text = state.sampleSourceText,
                 style = MaterialTheme.typography.bodyMedium,
@@ -117,7 +117,7 @@ fun BaiduTranslationApiKeyScreen(
             )
 
             state.testResultText?.let { testResultText ->
-                Text("测试结果", style = MaterialTheme.typography.titleMedium)
+                Text("Результат проверки", style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = testResultText,
                     style = MaterialTheme.typography.bodyMedium,
@@ -127,7 +127,7 @@ fun BaiduTranslationApiKeyScreen(
 
             state.testFailureReason?.let { testFailureReason ->
                 Text(
-                    text = "失败原因",
+                    text = "Причина ошибки",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -158,12 +158,12 @@ private fun BaiduTranslationTutorialCard(
 ) {
     WorkshopPanelCard {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text("教程", style = MaterialTheme.typography.titleLarge)
+            Text("Инструкция", style = MaterialTheme.typography.titleLarge)
             WorkshopOutlinedButton(
                 onClick = onOpenApiKeyGuide,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("打开百度翻译开放平台")
+                Text("Открыть платформу Baidu Translate")
             }
 
             baiduTutorialSteps.forEachIndexed { index, step ->
@@ -221,49 +221,49 @@ private data class BaiduTutorialStep(
 
 private val baiduTutorialSteps = listOf(
     BaiduTutorialStep(
-        text = "进入百度翻译开放平台。",
-        note = "入口地址：`https://fanyi-api.baidu.com/product/13`",
+        text = "Откройте платформу Baidu Translate.",
+        note = "Адрес: `https://fanyi-api.baidu.com/product/13`",
     ),
     BaiduTutorialStep(
-        text = "点击“立即使用”。",
+        text = "Нажмите «Начать использовать».",
         imageResId = R.drawable.baidu_ai_text_tutorial_step_02,
     ),
     BaiduTutorialStep(
-        text = "根据提示填写个人信息。",
+        text = "Заполните личные данные, следуя инструкциям.",
         imageResId = R.drawable.baidu_ai_text_tutorial_step_03,
     ),
     BaiduTutorialStep(
-        text = "完成实名认证。",
+        text = "Пройдите проверку личности.",
         imageResId = R.drawable.baidu_ai_text_tutorial_step_04,
     ),
     BaiduTutorialStep(
-        text = "认证完成后回到控制台，点击“立即开通”。",
+        text = "После проверки вернитесь в панель управления и нажмите «Подключить».",
         imageResId = R.drawable.baidu_ai_text_tutorial_step_05,
     ),
     BaiduTutorialStep(
-        text = "选择“大模型文本翻译”。",
+        text = "Выберите «Перевод текста большой языковой моделью».",
         imageResId = R.drawable.baidu_ai_text_tutorial_step_06,
     ),
     BaiduTutorialStep(
-        text = "随便填一点测试内容后提交申请。",
+        text = "Введите любой тестовый текст и отправьте заявку.",
         imageResId = R.drawable.baidu_ai_text_tutorial_step_07,
     ),
     BaiduTutorialStep(
-        text = "回到主界面，点击“开发者信息”。",
+        text = "Вернитесь на главную страницу и нажмите «Информация о разработчике».",
         imageResId = R.drawable.baidu_ai_text_tutorial_step_08,
     ),
     BaiduTutorialStep(
-        text = "把 AppID 记下来。",
+        text = "Сохраните AppID.",
     ),
     BaiduTutorialStep(
-        text = "进入“API Key 管理”，创建一个新的 API Key，名称可以随便填。",
+        text = "Откройте «Управление API Key» и создайте новый ключ. Название можно выбрать произвольно.",
         imageResId = R.drawable.baidu_ai_text_tutorial_step_10,
     ),
     BaiduTutorialStep(
-        text = "把新建出来的 API Key 也记下来。",
+        text = "Сохраните созданный API Key.",
         imageResId = R.drawable.baidu_ai_text_tutorial_step_10_result,
     ),
     BaiduTutorialStep(
-        text = "回到 App，把 AppID 和 API Key 填进上面的配置区后保存即可使用。",
+        text = "Вернитесь в приложение, введите AppID и API Key в настройках выше и сохраните их.",
     ),
 )

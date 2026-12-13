@@ -39,12 +39,12 @@ class DownloadForegroundNotificationStateTest {
         val snapshot = state.toForegroundNotificationSnapshot()
 
         assertThat(snapshot.isActive).isTrue()
-        assertThat(snapshot.title).isEqualTo("后台下载中")
+        assertThat(snapshot.title).isEqualTo("Загрузка в фоне")
         assertThat(snapshot.text).isEqualTo("Game / Main Mod")
-        assertThat(snapshot.subText).isEqualTo("运行中 1 个")
+        assertThat(snapshot.subText).isEqualTo("Выполняется: 1")
         assertThat(snapshot.progressIndeterminate).isFalse()
         assertThat(snapshot.progress).isEqualTo(50)
-        assertThat(snapshot.lines).containsExactly("Main Mod · 下载中 · 50.0% · 512 B / 1.0 KB · 账号 匿名")
+        assertThat(snapshot.lines).containsExactly("Main Mod · Загрузка… · 50.0% · 512 B / 1.0 KB · Аккаунт Без входа")
     }
 
     @Test
@@ -73,13 +73,13 @@ class DownloadForegroundNotificationStateTest {
         val snapshot = state.toForegroundNotificationSnapshot()
 
         assertThat(snapshot.isActive).isTrue()
-        assertThat(snapshot.title).isEqualTo("后台下载中（2 个任务）")
+        assertThat(snapshot.title).isEqualTo("Загрузка в фоне: задач 2")
         assertThat(snapshot.text).isEqualTo("Game / Running Mod")
-        assertThat(snapshot.subText).isEqualTo("运行中 1 个 · 排队 1 个")
+        assertThat(snapshot.subText).isEqualTo("Выполняется: 1 · В очереди: 1")
         assertThat(snapshot.progressIndeterminate).isTrue()
         assertThat(snapshot.lines).containsExactly(
-            "Running Mod · 连接内容服务器 · 账号 匿名",
-            "Queued Mod · 排队中，等待开始下载 · 账号 匿名",
+            "Running Mod · Подключение к серверу контента · Аккаунт Без входа",
+            "Queued Mod · В очереди, ожидание загрузки · аккаунт Без входа",
         ).inOrder()
     }
 

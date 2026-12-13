@@ -132,16 +132,16 @@ fun GameWorkshopScreen(
         item {
             ScreenSummaryCard(
                 title = state.game.name,
-                subtitle = state.game.shortDescription.ifBlank { "这个游戏支持 Steam 创意工坊。" },
+                subtitle = state.game.shortDescription.ifBlank { "Эта игра поддерживает Steam Workshop." },
                 metrics = buildList {
                     add("AppID ${state.game.appId}")
-                    add("已加载 ${state.items.size} 个模组")
-                    add("排序 ${state.selectedSortOption.displayName()}")
+                    add("Загружено модов: ${state.items.size}")
+                    add("Сортировка: ${state.selectedSortOption.displayName()}")
                     if (state.selectedSortOption.supportsTimeWindow) {
-                        add("范围 ${state.selectedTimeWindow.displayName()}")
+                        add("Период: ${state.selectedTimeWindow.displayName()}")
                     }
                     if (state.searchQuery.isNotBlank()) {
-                        add("搜索中")
+                        add("Поиск…")
                     }
                 },
                 modifier = Modifier.padding(top = 8.dp),
@@ -162,7 +162,7 @@ fun GameWorkshopScreen(
                     WorkshopOutlinedTextField(
                         value = state.searchQuery,
                         onValueChange = onSearchQueryChange,
-                        label = { Text("搜索模组") },
+                        label = { Text("Поиск модов") },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         modifier = Modifier.weight(1f),
@@ -184,12 +184,12 @@ fun GameWorkshopScreen(
             item {
                 WorkshopPanelCard {
                     Text(
-                        text = "当前处于未登录状态",
+                        text = "Вы не вошли в аккаунт",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "当前只能保证看到公开可见的搜索结果，部分搜索内容可能不会出现；部分模组需要先登录已购买该游戏的 Steam 账号后才能下载。",
+                        text = "Доступны только публичные результаты поиска. Некоторые моды могут быть скрыты; для загрузки отдельных модов необходимо войти в Steam-аккаунт, купивший эту игру.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -200,10 +200,10 @@ fun GameWorkshopScreen(
         if (state.showConnectionErrorState) {
             item {
                 WorkshopCenteredState(
-                    title = "啊哦，加载超时",
+                    title = "Время ожидания истекло",
                     message = state.message
-                        ?: "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。",
-                    actionLabel = "重试",
+                        ?: "Похоже, ваша сеть не поддерживает прямое подключение к Steam Workshop. Включите ускоритель или VPN и попробуйте снова.",
+                    actionLabel = "Повторить",
                     onAction = if (state.retryLoadMoreOnError) onLoadMore else onSearch,
                 )
             }
@@ -212,34 +212,34 @@ fun GameWorkshopScreen(
                 item {
                     WorkshopMessageBanner(
                         message = message,
-                        tone = if (message.contains("失败")) MessageTone.Error else MessageTone.Info,
+                        tone = if (message.contains("Ошибка") || message.contains("Не удалось")) MessageTone.Error else MessageTone.Info,
                     )
                 }
             }
 
             item {
                 SectionHeading(
-                    title = "工坊模组",
+                    title = "Моды Workshop",
                     subtitle = if (state.searchQuery.isBlank()) {
-                        "浏览当前游戏的公开创意工坊条目。"
+                        "Публичные объекты Steam Workshop для этой игры."
                     } else {
-                        "当前搜索：${state.searchQuery}"
+                        "Поиск: ${state.searchQuery}"
                     },
                 )
             }
 
             if (state.isLoading && state.items.isEmpty()) {
                 item {
-                    WorkshopLoadingBlock(label = "正在加载创意工坊列表。")
+                    WorkshopLoadingBlock(label = "Загрузка списка Steam Workshop…")
                 }
             } else if (state.items.isEmpty()) {
                 item {
                     WorkshopCenteredState(
-                        title = if (state.searchQuery.isBlank()) "没有可显示的模组" else "没有找到结果",
+                        title = if (state.searchQuery.isBlank()) "Нет модов для отображения" else "Ничего не найдено",
                         message = if (state.searchQuery.isBlank()) {
-                            state.message ?: "这个游戏当前没有抓取到公开模组。"
+                            state.message ?: "Не удалось получить публичные моды для этой игры."
                         } else {
-                            state.message ?: "换个关键词再试试。"
+                            state.message ?: "Попробуйте изменить поисковый запрос."
                         },
                     )
                 }
@@ -247,7 +247,7 @@ fun GameWorkshopScreen(
                 if (showingRefreshState) {
                     item {
                         WorkshopMessageBanner(
-                            message = "正在刷新当前列表，已保留你上一次浏览的位置。",
+                            message = "Обновление списка. Позиция прокрутки сохранена.",
                             tone = MessageTone.Info,
                         )
                     }
@@ -266,7 +266,7 @@ fun GameWorkshopScreen(
 
             if (state.isLoadingMore) {
                 item {
-                    WorkshopLoadingBlock(label = "正在加载更多模组。")
+                    WorkshopLoadingBlock(label = "Загрузка других модов…")
                 }
             } else if (state.hasNextPage) {
                 item {
@@ -274,7 +274,7 @@ fun GameWorkshopScreen(
                         onClick = onLoadMore,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("加载更多")
+                        Text("Загрузить ещё")
                     }
                 }
             }
@@ -293,10 +293,10 @@ private fun DirectPublishedIdDownloadDialog(
 ) {
     WorkshopDialog(
         onDismissRequest = onDismiss,
-        title = { Text("直接填写 publishedID 或创意工坊链接") },
+        title = { Text("Укажите publishedID или ссылку на Workshop") },
         buttons = {
             WorkshopOutlinedButton(onClick = onDismiss) {
-                Text("取消")
+                Text("Отмена")
             }
             WorkshopButton(
                 onClick = {
@@ -311,15 +311,15 @@ private fun DirectPublishedIdDownloadDialog(
         },
     ) {
         Text(
-            text = "支持直接粘贴 publishedID，或 Steam 创意工坊详情页链接。",
+            text = "Можно вставить publishedID или ссылку на страницу объекта в Steam Workshop.",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         WorkshopOutlinedTextField(
             value = directPublishedFileIdText,
             onValueChange = onPublishedFileIdChange,
-            label = { Text("填写 publishedID 或链接") },
+            label = { Text("publishedID или ссылка") },
             supportingText = {
-                Text("示例：https://steamcommunity.com/sharedfiles/filedetails/?id=3657277146")
+                Text("Пример: https://steamcommunity.com/sharedfiles/filedetails/?id=3657277146")
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
             singleLine = true,
@@ -327,7 +327,7 @@ private fun DirectPublishedIdDownloadDialog(
         )
         if (directPublishedFileIdText.isNotBlank() && !canDirectDownload) {
             Text(
-                text = "没有识别到有效的 publishedID。",
+                text = "Не удалось распознать корректный publishedID.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error,
             )
@@ -341,7 +341,7 @@ private fun DirectPublishedIdDownloadDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     DownloadingAnimatedIcon()
-                    Text("这个模组已经在下载中。")
+                    Text("Этот мод уже загружается.")
                 }
             }
             else -> {
@@ -355,8 +355,8 @@ private fun DirectPublishedIdDownloadDialog(
                     )
                     Text(
                         when (modStatus) {
-                            WorkshopModStatus.LatestDownloaded -> "这个模组的最新版已经在本地。"
-                            WorkshopModStatus.UpdateAvailable -> "本地已有旧版本，可直接更新到最新版本。"
+                            WorkshopModStatus.LatestDownloaded -> "Последняя версия этого мода уже загружена."
+                            WorkshopModStatus.UpdateAvailable -> "Доступна более новая версия — её можно загрузить."
                             WorkshopModStatus.NotDownloaded,
                             WorkshopModStatus.Downloading,
                             -> ""
@@ -377,7 +377,7 @@ private fun WorkshopBrowseSortControls(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "排序方式",
+            text = "Сортировка",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.SemiBold,
         )
@@ -397,7 +397,7 @@ private fun WorkshopBrowseSortControls(
 
         if (state.selectedSortOption.supportsTimeWindow) {
             Text(
-                text = "热门范围",
+                text = "Период популярности",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -467,7 +467,7 @@ private fun WorkshopItemCard(
     onDownload: () -> Unit,
 ) {
     val sizeLabel = item.fileSizeBytes?.let { sizeBytes ->
-        "大小 ${formatBinaryFileSize(sizeBytes)}"
+        "Размер: ${formatBinaryFileSize(sizeBytes)}"
     }
 
     WorkshopPanelCard(

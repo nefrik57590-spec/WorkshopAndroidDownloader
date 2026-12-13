@@ -16,11 +16,11 @@ class DownloadCenterTaskFinalizer(
         downloadedFiles: List<DownloadedFileInfo>,
         log: suspend (String) -> Unit,
     ): FinalizedDownloadArtifacts {
-        log("开始整理下载结果。stagingDir=${stagingDir.absolutePath} files=${downloadedFiles.size}")
+        log("Подготовка загруженных файлов. stagingDir=${stagingDir.absolutePath} files=${downloadedFiles.size}")
         val metadata = readWorkshopDownloadMetadata(stagingDir)
         val resolvedItemTitle = metadata?.title?.takeIf(String::isNotBlank) ?: task.itemTitle
         val version = resolveWorkshopModVersion(metadata)
-        log("解析元数据完成。resolvedItemTitle=$resolvedItemTitle")
+        log("Метаданные обработаны. resolvedItemTitle=$resolvedItemTitle")
         val exportedFiles = publicExportManager.exportDownloadedFiles(
             gameTitle = task.gameTitle,
             itemTitle = resolvedItemTitle,
@@ -29,13 +29,13 @@ class DownloadCenterTaskFinalizer(
             files = downloadedFiles,
             log = log,
         )
-        log("公共导出完成。exportedFiles=${exportedFiles.size}")
+        log("Экспорт завершён. exportedFiles=${exportedFiles.size}")
         val previewImagePath = cachePreviewImage(
             task = task,
             previewImageUrl = metadata?.previewImageUrl,
             log = log,
         )
-        log("封面缓存阶段结束。previewImagePath=${previewImagePath ?: "<none>"}")
+        log("Кэширование обложки завершено. previewImagePath=${previewImagePath ?: "<none>"}")
         syncModLibrary(
             task = task,
             itemTitle = resolvedItemTitle,
@@ -46,7 +46,7 @@ class DownloadCenterTaskFinalizer(
             exportedFiles = exportedFiles,
             log = log,
         )
-        log("模组库同步阶段结束。")
+        log("Синхронизация библиотеки модов завершена.")
         return FinalizedDownloadArtifacts(
             itemTitle = resolvedItemTitle,
             exportedFiles = exportedFiles,
@@ -58,7 +58,7 @@ class DownloadCenterTaskFinalizer(
         previewImageUrl: String?,
         log: suspend (String) -> Unit,
     ): String? {
-        log("开始缓存模组封面。previewImageUrl=${previewImageUrl ?: "<none>"}")
+        log("Кэширование обложки мода. previewImageUrl=${previewImageUrl ?: "<none>"}")
         return runCatching {
             previewImageCache.cachePreviewImage(
                 appId = task.appId,
@@ -67,11 +67,11 @@ class DownloadCenterTaskFinalizer(
             )
         }.fold(
             onSuccess = { path ->
-                log("模组封面缓存完成。path=${path ?: "<none>"}")
+                log("Обложка мода кэширована. path=${path ?: "<none>"}")
                 path
             },
             onFailure = { error ->
-            log("模组封面缓存失败：${error.summary()}")
+            log("Не удалось кэшировать обложку мода: ${error.summary()}")
             null
             },
         )
@@ -87,7 +87,7 @@ class DownloadCenterTaskFinalizer(
         exportedFiles: List<ExportedDownloadFile>,
         log: suspend (String) -> Unit,
     ) {
-        log("开始同步模组库索引。exportedFiles=${exportedFiles.size}")
+        log("Синхронизация индекса библиотеки модов. exportedFiles=${exportedFiles.size}")
         val result = runCatching {
             modLibraryRepository.upsertDownloadedMod(
                 appId = task.appId,
@@ -103,9 +103,9 @@ class DownloadCenterTaskFinalizer(
             )
         }
         if (result.isSuccess) {
-            log("模组库索引更新完成。")
+            log("Индекс библиотеки модов обновлён.")
         } else {
-            log("模组库索引更新失败：${result.exceptionOrNull()?.summary() ?: "未知错误"}")
+            log("Не удалось обновить индекс библиотеки модов: ${result.exceptionOrNull()?.summary() ?: "Неизвестная ошибка"}")
         }
     }
 }
@@ -116,4 +116,4 @@ data class FinalizedDownloadArtifacts(
 )
 
 private fun Throwable.summary(): String =
-    message ?: this::class.simpleName ?: "未知错误"
+    message ?: this::class.simpleName ?: "Неизвестная ошибка"

@@ -247,7 +247,7 @@ data class SettingsUiState(
     val preferredUpdateSource: UpdateSource = UpdateSource.DEFAULT_PREFERRED_USER_SOURCE,
     val availableUpdateSources: List<UpdateSource> = UpdateSource.userSelectableSources(),
     val currentVersionText: String = "",
-    val updateStatusSummary: String = "尚未执行过更新检查。",
+    val updateStatusSummary: String = "Обновления ещё не проверялись.",
     val updateCheckInProgress: Boolean = false,
     val updatePromptState: UpdatePromptState? = null,
     val runtimeLogDirectoryPath: String = "",
@@ -271,7 +271,7 @@ data class SteamAuthUiState(
     val activeAccountId: String? = null,
     val isBrowsingUnauthenticated: Boolean = true,
     val statusSummary: String =
-        "当前浏览账号：匿名。未登录时只能保证公开可见内容，部分成人内容或需要年龄确认的条目可能不会出现。",
+        "Текущий аккаунт: анонимный. Без входа доступны только публичные материалы; некоторые материалы для взрослых или требующие подтверждения возраста могут быть скрыты.",
     val loginDialogState: SteamLoginDialogUiState? = null,
 )
 
@@ -327,21 +327,21 @@ data class UpdateDownloadOptionState(
 
 fun AppThemeMode.displayName(): String =
     when (this) {
-        AppThemeMode.FollowSystem -> "跟随系统"
-        AppThemeMode.Light -> "亮色模式"
-        AppThemeMode.Dark -> "深色模式"
+        AppThemeMode.FollowSystem -> "Как в системе"
+        AppThemeMode.Light -> "Светлая"
+        AppThemeMode.Dark -> "Тёмная"
     }
 
 fun AppFrontendMode.displayName(): String =
     when (this) {
-        AppFrontendMode.LiquidGlass -> "液态玻璃"
-        AppFrontendMode.LiteLiquidGlass -> "轻量液态"
-        AppFrontendMode.Legacy -> "旧版经典"
+        AppFrontendMode.LiquidGlass -> "Liquid Glass"
+        AppFrontendMode.LiteLiquidGlass -> "Облегчённая Liquid Glass"
+        AppFrontendMode.Legacy -> "Классический"
     }
 
 fun SteamLanguagePreference.displayName(): String =
     when (this) {
-        SteamLanguagePreference.SimplifiedChinese -> "简体中文"
+        SteamLanguagePreference.SimplifiedChinese -> "Упрощённый китайский"
         SteamLanguagePreference.English -> "English"
     }
 
@@ -354,35 +354,35 @@ fun SteamLanguagePreference.toSteamPublishedFileLanguage(): Int =
 fun ModLibraryDisplayMode.screenSubtitle(): String =
     when (this) {
         ModLibraryDisplayMode.LargePreview ->
-            "当前为大图显示，这里展示已经导出到本地的模组文件，会在启动和下载完成后自动同步。"
+            "В режиме крупных карточек отображаются экспортированные локальные файлы модов. Синхронизация выполняется при запуске и после загрузки."
         ModLibraryDisplayMode.CompactList ->
-            "当前为精简列表显示，这里展示已经导出到本地的模组文件，会在启动和下载完成后自动同步。"
+            "В компактном списке отображаются экспортированные локальные файлы модов. Синхронизация выполняется при запуске и после загрузки."
         ModLibraryDisplayMode.Overview ->
-            "当前为总览模式，这里会优先展示模组预览图，方便快速浏览本地模组。"
+            "В режиме обзора отображаются миниатюры модов, чтобы быстро просматривать локальную библиотеку."
     }
 
 fun ModLibraryDisplayMode.sectionSubtitle(): String =
     when (this) {
         ModLibraryDisplayMode.LargePreview ->
-            "列表操作默认作用于主文件，进入详情后可以逐个文件处理。"
+            "Действия в списке применяются к основному файлу. В сведениях о моде можно работать с каждым файлом отдельно."
         ModLibraryDisplayMode.CompactList ->
-            "点击条目进入详情后，可以打开、分享或删除文件。"
+            "Откройте сведения о моде, чтобы открыть, отправить или удалить файл."
         ModLibraryDisplayMode.Overview ->
-            "点击缩略图进入详情，长按可打开操作菜单。"
+            "Нажмите на миниатюру, чтобы открыть сведения; удерживайте её, чтобы открыть меню действий."
     }
 
 fun ModLibraryDisplayMode.toggleContentDescription(): String =
     when (next()) {
-        ModLibraryDisplayMode.LargePreview -> "切换为大图显示"
-        ModLibraryDisplayMode.CompactList -> "切换为精简列表"
-        ModLibraryDisplayMode.Overview -> "切换为总览模式"
+        ModLibraryDisplayMode.LargePreview -> "Переключить на крупные карточки"
+        ModLibraryDisplayMode.CompactList -> "Переключить на компактный список"
+        ModLibraryDisplayMode.Overview -> "Переключить на режим обзора"
     }
 
 fun ModLibrarySortOption.displayName(): String =
     when (this) {
-        ModLibrarySortOption.LatestSynced -> "最近同步"
-        ModLibrarySortOption.ModTitle -> "模组名称"
-        ModLibrarySortOption.GameTitle -> "游戏名称"
+        ModLibrarySortOption.LatestSynced -> "Недавно синхронизированные"
+        ModLibrarySortOption.ModTitle -> "Название мода"
+        ModLibrarySortOption.GameTitle -> "Название игры"
     }
 
 fun ModLibraryFilterState.hasActiveFilters(): Boolean =
@@ -399,12 +399,12 @@ fun SteamAccountsSnapshot.toUiState(
             isBrowsingUnauthenticated = currentActiveAccount?.requiresReauthentication != false,
             statusSummary = if (currentActiveAccount != null) {
                 if (currentActiveAccount.requiresReauthentication) {
-                    "当前浏览账号：${currentActiveAccount.accountName}。该账号需要重新认证，浏览将自动回退到匿名可见性。"
+                    "Текущий аккаунт: ${currentActiveAccount.accountName}. Требуется повторная авторизация; для просмотра будет использоваться анонимный режим."
                 } else {
-                    "当前浏览账号：${currentActiveAccount.accountName}。工坊浏览会自动投影 Steam 登录态，下载任务会在入队时冻结当前账号。"
+                    "Текущий аккаунт: ${currentActiveAccount.accountName}. Для Workshop используется авторизация Steam; аккаунт загрузки фиксируется при добавлении задачи в очередь."
                 }
             } else {
-                "当前浏览账号：匿名。未登录时只能保证公开可见内容，部分成人内容或需要年龄确认的条目可能不会出现。"
+                "Текущий аккаунт: анонимный. Без входа доступны только публичные материалы; некоторые материалы для взрослых или требующие подтверждения возраста могут быть скрыты."
             },
             loginDialogState = loginDialogState,
         )
@@ -414,9 +414,9 @@ fun SteamAuthUiState.accountListItems(): List<SteamAccountListItemUiState> =
     buildList {
         add(
             SteamAccountListItemUiState(
-                accountName = "匿名",
+                accountName = "Без входа",
                 isActive = activeAccountId == null,
-                statusText = if (activeAccountId == null) "当前浏览账号" else "匿名浏览",
+                statusText = if (activeAccountId == null) "Текущий аккаунт" else "Анонимный просмотр",
                 canManage = false,
             ),
         )
@@ -428,9 +428,9 @@ fun SteamAuthUiState.accountListItems(): List<SteamAccountListItemUiState> =
                     isActive = account.isActive,
                     statusText = when {
                         account.requiresReauthentication ->
-                            "需要重新认证，浏览会回退到匿名，新下载也会被阻止。"
-                        account.isActive -> "当前浏览账号"
-                        else -> "已保存账号"
+                            "Требуется повторная авторизация. Просмотр переключится на анонимный режим, новые загрузки будут заблокированы."
+                        account.isActive -> "Текущий аккаунт"
+                        else -> "Сохранённый аккаунт"
                     },
                     canManage = true,
                 ),

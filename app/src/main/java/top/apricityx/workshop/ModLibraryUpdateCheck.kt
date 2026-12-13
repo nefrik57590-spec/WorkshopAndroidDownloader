@@ -40,7 +40,7 @@ fun evaluateModUpdate(
         return ModUpdateCheckResult(
             status = ModUpdateCheckStatus.Failed,
             checkedAtMillis = checkedAtMillis,
-            message = "创意工坊未返回更新时间。",
+            message = "Steam Workshop не сообщил время обновления.",
         )
     }
 
@@ -59,13 +59,13 @@ fun buildModUpdateCheckSummary(
     results: Collection<ModUpdateCheckResult>,
 ): String {
     if (results.isEmpty()) {
-        return "没有可检查的模组。"
+        return "Нет модов для проверки."
     }
 
     val availableCount = results.count { it.status == ModUpdateCheckStatus.UpdateAvailable }
     val upToDateCount = results.count { it.status == ModUpdateCheckStatus.UpToDate }
     val failedCount = results.count { it.status == ModUpdateCheckStatus.Failed }
-    return "模组更新检查完成：$availableCount 个模组可更新，$upToDateCount 个模组已最新，$failedCount 个模组失败。"
+    return "Проверка обновлений завершена: доступно обновлений — $availableCount, актуальных модов — $upToDateCount, ошибок — $failedCount."
 }
 
 fun ModLibraryUpdateCheckState.filterForEntries(
