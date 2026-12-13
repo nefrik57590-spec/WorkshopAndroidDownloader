@@ -41,19 +41,19 @@ enum class WorkshopBrowseTimeWindow(
 
 fun WorkshopBrowseSortOption.displayName(): String =
     when (this) {
-        WorkshopBrowseSortOption.MostPopular -> "热门"
-        WorkshopBrowseSortOption.MostRecent -> "最新发布"
-        WorkshopBrowseSortOption.LastUpdated -> "最近更新"
-        WorkshopBrowseSortOption.MostSubscribed -> "订阅最多"
+        WorkshopBrowseSortOption.MostPopular -> "Популярные"
+        WorkshopBrowseSortOption.MostRecent -> "Недавно опубликованные"
+        WorkshopBrowseSortOption.LastUpdated -> "Недавно обновлённые"
+        WorkshopBrowseSortOption.MostSubscribed -> "Больше всего подписок"
     }
 
 fun WorkshopBrowseTimeWindow.displayName(): String =
     when (this) {
-        WorkshopBrowseTimeWindow.Today -> "今日"
-        WorkshopBrowseTimeWindow.OneWeek -> "本周"
-        WorkshopBrowseTimeWindow.ThirtyDays -> "30天"
-        WorkshopBrowseTimeWindow.ThreeMonths -> "3个月"
-        WorkshopBrowseTimeWindow.SixMonths -> "6个月"
-        WorkshopBrowseTimeWindow.OneYear -> "1年"
-        WorkshopBrowseTimeWindow.AllTime -> "全部时间"
+        WorkshopBrowseTimeWindow.Today -> "Сегодня"
+        WorkshopBrowseTimeWindow.OneWeek -> "За неделю"
+        WorkshopBrowseTimeWindow.ThirtyDays -> "За 30 дней"
+        WorkshopBrowseTimeWindow.ThreeMonths -> "За 3 месяца"
+        WorkshopBrowseTimeWindow.SixMonths -> "За 6 месяцев"
+        WorkshopBrowseTimeWindow.OneYear -> "За год"
+        WorkshopBrowseTimeWindow.AllTime -> "За всё время"
     }

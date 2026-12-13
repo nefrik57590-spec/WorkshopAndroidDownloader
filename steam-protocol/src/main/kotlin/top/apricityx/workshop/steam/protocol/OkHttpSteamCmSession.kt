@@ -385,7 +385,7 @@ class OkHttpSteamCmSession(
                         SteamAuthenticationException(
                             resultCode = response.eresult,
                             message = buildSteamAuthenticationErrorMessage(
-                                prefix = "Steam 会话登录失败",
+                                prefix = "Не удалось войти в сеанс Steam",
                                 resultCode = response.eresult,
                             ),
                         ),

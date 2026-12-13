@@ -62,7 +62,7 @@ fun DownloadTaskDetailScreen(
         ScreenSummaryCard(
             title = task.itemTitle,
             subtitle = task.gameTitle,
-            metrics = listOf(task.statusLabel(), "阶段 ${task.phaseLabel()}", "账号 ${task.boundAccountName}"),
+            metrics = listOf(task.statusLabel(), "Этап: ${task.phaseLabel()}", "Аккаунт: ${task.boundAccountName}"),
         ) {
             Text(
                 text = task.summaryText(),
@@ -97,7 +97,7 @@ fun DownloadTaskDetailScreen(
                             imageVector = Icons.Default.Pause,
                             contentDescription = null,
                         )
-                        Text(" 暂停")
+                        Text(" Приостановить")
                     }
                 }
                 if (task.canResume()) {
@@ -121,7 +121,7 @@ fun DownloadTaskDetailScreen(
             )
         }
 
-        SectionCard(title = "下载进度") {
+        SectionCard(title = "Ход загрузки") {
             task.progressDetails().forEach { line ->
                 Text(
                     text = line,
@@ -130,38 +130,38 @@ fun DownloadTaskDetailScreen(
                 )
             }
             if (task.progressDetails().isEmpty()) {
-                Text("当前还没有可展示的详细进度。", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Подробные сведения о ходе загрузки пока недоступны.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
         if (task.status == DownloadCenterTaskStatus.Success) {
-            SectionCard(title = "文件管理") {
+            SectionCard(title = "Файлы") {
                 Text(
                     text = if (task.files.isEmpty()) {
-                        "任务已经完成，导出结果会同步到模组库统一管理。"
+                        "Задача завершена. Экспортированные файлы доступны в библиотеке модов."
                     } else {
-                        "任务已经导出 ${task.files.size} 个文件。打开、分享或删除请前往模组库。"
+                        "Экспортировано файлов: ${task.files.size}. Открыть, отправить или удалить их можно в библиотеке модов."
                     },
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
 
-        SectionCard(title = "日志") {
+        SectionCard(title = "Журнал") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    text = "系统层面上的诊断日志。",
+                    text = "Системный диагностический журнал.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 WorkshopOutlinedButton(onClick = onShareDebugLog) {
-                    Text("分享调试日志")
+                    Text("Отправить журнал отладки")
                 }
                 WorkshopOutlinedButton(onClick = onShareRuntimeLog) {
-                    Text("分享运行日志")
+                    Text("Отправить журнал приложения")
                 }
                 if (task.logs.isEmpty()) {
-                    Text("暂无日志。", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Журнал пуст.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         task.logs.forEach { line ->
@@ -228,7 +228,7 @@ private fun DownloadTaskFailureCard(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "下载失败",
+                text = "Ошибка загрузки",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = contentColor,

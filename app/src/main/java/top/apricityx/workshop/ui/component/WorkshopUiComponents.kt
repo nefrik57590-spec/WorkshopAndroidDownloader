@@ -382,43 +382,47 @@ private data class MetricPrefixIconRule(
 
 private val MetricPrefixIconRules = listOf(
     MetricPrefixIconRule(prefix = "AppID ", icon = Icons.Default.Dashboard, label = "AppID"),
-    MetricPrefixIconRule(prefix = "模组 ", icon = Icons.Default.Extension, label = "模组"),
-    MetricPrefixIconRule(prefix = "版本 ", icon = Icons.Default.Layers, label = "版本"),
-    MetricPrefixIconRule(prefix = "文件 ", icon = Icons.Default.Folder, label = "文件"),
-    MetricPrefixIconRule(prefix = "同步 ", icon = Icons.Default.Schedule, label = "同步"),
-    MetricPrefixIconRule(prefix = "可更新 ", icon = Icons.Default.Refresh, label = "可更新"),
-    MetricPrefixIconRule(prefix = "运行中 ", icon = Icons.Default.Sync, label = "运行中"),
-    MetricPrefixIconRule(prefix = "排队 ", icon = Icons.Default.Schedule, label = "排队"),
-    MetricPrefixIconRule(prefix = "暂停 ", icon = Icons.Default.Pause, label = "暂停"),
-    MetricPrefixIconRule(prefix = "历史 ", icon = Icons.Default.History, label = "历史"),
-    MetricPrefixIconRule(prefix = "阶段 ", icon = Icons.AutoMirrored.Filled.ViewList, label = "阶段"),
-    MetricPrefixIconRule(prefix = "账号 ", icon = Icons.Default.Person, label = "账号"),
-    MetricPrefixIconRule(prefix = "总进度 ", icon = Icons.Default.DonutLarge, label = "总进度"),
-    MetricPrefixIconRule(prefix = "数据 ", icon = Icons.Default.Storage, label = "数据"),
-    MetricPrefixIconRule(prefix = "分块 ", icon = Icons.Default.ViewModule, label = "分块"),
-    MetricPrefixIconRule(prefix = "速度 ", icon = Icons.Default.Speed, label = "速度"),
-    MetricPrefixIconRule(prefix = "更新 ", icon = Icons.Default.Update, label = "更新"),
-    MetricPrefixIconRule(prefix = "收藏 ", icon = Icons.Default.Favorite, label = "收藏"),
-    MetricPrefixIconRule(prefix = "标签 ", icon = Icons.AutoMirrored.Filled.Label, label = "标签"),
-    MetricPrefixIconRule(prefix = "作者 ", icon = Icons.Default.Person, label = "作者"),
-    MetricPrefixIconRule(prefix = "订阅 ", icon = Icons.Default.Download, label = "订阅"),
-    MetricPrefixIconRule(prefix = "浏览 ", icon = Icons.Default.Visibility, label = "浏览"),
-    MetricPrefixIconRule(prefix = "大小 ", icon = Icons.Default.Storage, label = "大小"),
-    MetricPrefixIconRule(prefix = "前置 ", icon = Icons.Default.Extension, label = "前置"),
-    MetricPrefixIconRule(prefix = "评论 ", icon = Icons.AutoMirrored.Filled.Comment, label = "评论"),
+    MetricPrefixIconRule(prefix = "Мод: ", icon = Icons.Default.Extension, label = "Мод"),
+    MetricPrefixIconRule(prefix = "Моды: ", icon = Icons.Default.Extension, label = "Моды"),
+    MetricPrefixIconRule(prefix = "Версий: ", icon = Icons.Default.Layers, label = "Версии"),
+    MetricPrefixIconRule(prefix = "Файлов: ", icon = Icons.Default.Folder, label = "Файлы"),
+    MetricPrefixIconRule(prefix = "Файлы: ", icon = Icons.Default.Folder, label = "Файлы"),
+    MetricPrefixIconRule(prefix = "Синхронизация: ", icon = Icons.Default.Schedule, label = "Синхронизация"),
+    MetricPrefixIconRule(prefix = "Доступны обновления: ", icon = Icons.Default.Refresh, label = "Доступны обновления"),
+    MetricPrefixIconRule(prefix = "Выполняется: ", icon = Icons.Default.Sync, label = "Выполняется"),
+    MetricPrefixIconRule(prefix = "В очереди: ", icon = Icons.Default.Schedule, label = "В очереди"),
+    MetricPrefixIconRule(prefix = "Приостановлено: ", icon = Icons.Default.Pause, label = "Приостановлено"),
+    MetricPrefixIconRule(prefix = "Завершено: ", icon = Icons.Default.History, label = "Завершено"),
+    MetricPrefixIconRule(prefix = "Этап: ", icon = Icons.AutoMirrored.Filled.ViewList, label = "Этап"),
+    MetricPrefixIconRule(prefix = "Аккаунт: ", icon = Icons.Default.Person, label = "Аккаунт"),
+    MetricPrefixIconRule(prefix = "Общий прогресс: ", icon = Icons.Default.DonutLarge, label = "Общий прогресс"),
+    MetricPrefixIconRule(prefix = "Данные: ", icon = Icons.Default.Storage, label = "Данные"),
+    MetricPrefixIconRule(prefix = "Части: ", icon = Icons.Default.ViewModule, label = "Части"),
+    MetricPrefixIconRule(prefix = "Скорость: ", icon = Icons.Default.Speed, label = "Скорость"),
+    MetricPrefixIconRule(prefix = "Обновление: ", icon = Icons.Default.Update, label = "Обновление"),
+    MetricPrefixIconRule(prefix = "Обновлён: ", icon = Icons.Default.Update, label = "Обновлено"),
+    MetricPrefixIconRule(prefix = "В избранном: ", icon = Icons.Default.Favorite, label = "В избранном"),
+    MetricPrefixIconRule(prefix = "Теги: ", icon = Icons.AutoMirrored.Filled.Label, label = "Теги"),
+    MetricPrefixIconRule(prefix = "Тегов: ", icon = Icons.AutoMirrored.Filled.Label, label = "Теги"),
+    MetricPrefixIconRule(prefix = "Автор: ", icon = Icons.Default.Person, label = "Автор"),
+    MetricPrefixIconRule(prefix = "Подписки: ", icon = Icons.Default.Download, label = "Подписки"),
+    MetricPrefixIconRule(prefix = "Просмотры: ", icon = Icons.Default.Visibility, label = "Просмотры"),
+    MetricPrefixIconRule(prefix = "Размер: ", icon = Icons.Default.Storage, label = "Размер"),
+    MetricPrefixIconRule(prefix = "Зависимости: ", icon = Icons.Default.Extension, label = "Зависимости"),
+    MetricPrefixIconRule(prefix = "Комментарии: ", icon = Icons.AutoMirrored.Filled.Comment, label = "Комментарии"),
 )
 
 private val MetricExactIconRules = mapOf(
-    "等待中" to Icons.Default.Schedule,
-    "排队中" to Icons.Default.Schedule,
-    "解析元数据" to Icons.Default.Info,
-    "连接内容服务器" to Icons.Default.Cloud,
-    "下载中" to Icons.Default.Sync,
-    "已暂停" to Icons.Default.Pause,
-    "已完成" to Icons.Default.CheckCircle,
-    "失败" to Icons.Default.ErrorOutline,
-    "已下载" to Icons.Default.CheckCircle,
-    "时间未知" to Icons.Default.Schedule,
+    "Ожидает" to Icons.Default.Schedule,
+    "В очереди" to Icons.Default.Schedule,
+    "Обработка метаданных" to Icons.Default.Info,
+    "Подключение к серверу контента" to Icons.Default.Cloud,
+    "Загрузка…" to Icons.Default.Sync,
+    "Приостановлено" to Icons.Default.Pause,
+    "Завершено" to Icons.Default.CheckCircle,
+    "Ошибка" to Icons.Default.ErrorOutline,
+    "Загружено" to Icons.Default.CheckCircle,
+    "Время неизвестно" to Icons.Default.Schedule,
 )
 
 private val MetricTimestampRegex = Regex("^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}(:\\d{2})?$")
@@ -463,21 +467,21 @@ private fun resolveMetricPillPresentation(
             MetricPillPresentation(
                 displayText = normalized,
                 icon = Icons.Default.Schedule,
-                contentDescription = "时间",
+                contentDescription = "Время",
             )
 
         MetricBinarySpeedRegex.matches(normalized) ->
             MetricPillPresentation(
                 displayText = normalized,
                 icon = Icons.Default.Speed,
-                contentDescription = "速度",
+                contentDescription = "Скорость",
             )
 
         MetricBinaryProgressRegex.matches(normalized) || MetricBinarySizeRegex.matches(normalized) ->
             MetricPillPresentation(
                 displayText = normalized,
                 icon = Icons.Default.Storage,
-                contentDescription = "大小",
+                contentDescription = "Размер",
             )
 
         else -> MetricPillPresentation(displayText = normalized)

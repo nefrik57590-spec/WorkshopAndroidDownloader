@@ -20,9 +20,9 @@ private val modLibraryTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH
 internal fun buildModEntryMetrics(entry: DownloadedModEntry): List<String> =
     listOf(
         "AppID ${entry.appId}",
-        "模组 ${entry.publishedFileId}",
-        "文件 ${entry.files.size}",
-        "同步 ${formatModLibraryTimestamp(entry.storedAtMillis)}",
+        "Мод: ${entry.publishedFileId}",
+        "Файлов: ${entry.files.size}",
+        "Синхронизация: ${formatModLibraryTimestamp(entry.storedAtMillis)}",
     )
 
 internal fun formatModLibraryTimestamp(timestampMillis: Long): String =
@@ -79,12 +79,12 @@ internal fun ModPreviewImage(
 private fun ModUpdateCheckResult.displayText(): String =
     when (status) {
         ModUpdateCheckStatus.Unknown -> ""
-        ModUpdateCheckStatus.Checking -> "正在检查创意工坊更新"
+        ModUpdateCheckStatus.Checking -> "Проверка обновлений Steam Workshop…"
         ModUpdateCheckStatus.UpToDate -> remoteUpdatedAtMillis
-            ?.let { "已是最新，工坊更新于 ${formatModLibraryTimestamp(it)}" }
-            ?: "已是最新"
+            ?.let { "Установлена последняя версия. Обновлено в Workshop: ${formatModLibraryTimestamp(it)}" }
+            ?: "Установлена последняя версия"
         ModUpdateCheckStatus.UpdateAvailable -> remoteUpdatedAtMillis
-            ?.let { "发现更新，工坊更新于 ${formatModLibraryTimestamp(it)}" }
-            ?: "发现更新"
-        ModUpdateCheckStatus.Failed -> message ?: "检查更新失败"
+            ?.let { "Доступно обновление. Обновлено в Workshop: ${formatModLibraryTimestamp(it)}" }
+            ?: "Доступно обновление"
+        ModUpdateCheckStatus.Failed -> message ?: "Не удалось проверить обновления"
     }

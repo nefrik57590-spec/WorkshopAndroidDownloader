@@ -8,22 +8,22 @@ internal fun formatDownloadFailureMessage(
     hasBoundAccount: Boolean,
     ownershipStatus: SteamAppOwnershipStatus,
 ): String {
-    val normalizedMessage = rawMessage.trim().ifBlank { "下载失败。" }
+    val normalizedMessage = rawMessage.trim().ifBlank { "Ошибка загрузки." }
     if (!normalizedMessage.contains(STEAM_CDN_UNAUTHORIZED_MESSAGE)) {
         return normalizedMessage
     }
 
     if (!hasBoundAccount) {
-        return "Steam CDN 返回 401，该内容可能需要登录购买过游戏的 Steam 账号才能下载。"
+        return "Steam CDN вернул ошибку 401. Возможно, для загрузки необходимо войти в Steam-аккаунт, купивший эту игру."
     }
 
     return when (ownershipStatus) {
         SteamAppOwnershipStatus.NotOwned -> {
-            val resolvedGameTitle = gameTitle.ifBlank { "对应游戏" }
-            "Steam CDN 返回 401，当前绑定账号未检测到拥有《$resolvedGameTitle》，该内容可能需要登录购买过游戏的 Steam 账号才能下载。"
+            val resolvedGameTitle = gameTitle.ifBlank { "эта игра" }
+            "Steam CDN вернул ошибку 401. Не удалось подтвердить, что привязанный аккаунт владеет игрой «$resolvedGameTitle». Возможно, для загрузки нужен аккаунт, купивший игру."
         }
 
         SteamAppOwnershipStatus.Owned -> normalizedMessage
-        SteamAppOwnershipStatus.Unknown -> "Steam CDN 返回 401，该内容可能需要登录购买过游戏的 Steam 账号才能下载。"
+        SteamAppOwnershipStatus.Unknown -> "Steam CDN вернул ошибку 401. Возможно, для загрузки необходимо войти в Steam-аккаунт, купивший эту игру."
     }
 }

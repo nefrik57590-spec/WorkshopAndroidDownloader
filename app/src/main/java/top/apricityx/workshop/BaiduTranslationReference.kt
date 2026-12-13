@@ -9,22 +9,22 @@ internal fun buildBaiduModDescriptionReference(
     gameTitle: String,
 ): String =
     buildString {
-        append("将内容视为 Steam 创意工坊模组说明进行翻译。")
+        append("Переведите текст как описание мода из Steam Workshop.")
 
         normalizeBaiduReferenceValue(modTitle).takeIf(String::isNotEmpty)?.let { normalizedModTitle ->
-            append("模组名：")
+            append("Название мода: ")
             append(normalizedModTitle)
             append('。')
         }
 
         normalizeBaiduReferenceValue(gameTitle).takeIf(String::isNotEmpty)?.let { normalizedGameTitle ->
-            append("所属游戏：")
+            append("Игра: ")
             append(normalizedGameTitle)
             append('。')
         }
 
         append(
-            "请结合该游戏和模组语境，保持自然准确；优先保留游戏名、模组名、专有术语、角色名、道具名、技能名、版本号、文件路径、代码、链接和原有格式，不要补充原文没有的信息。",
+            "Учитывайте контекст игры и мода, переводите естественно и точно. Сохраняйте названия игр и модов, термины, имена персонажей, предметов и навыков, номера версий, пути к файлам, код, ссылки и исходное форматирование. Не добавляйте сведения, отсутствующие в оригинале.",
         )
     }.take(BAIDU_REFERENCE_LIMIT)
 

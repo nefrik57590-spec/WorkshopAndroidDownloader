@@ -103,7 +103,7 @@ internal fun WorkshopItemDetailScreen(
         add(
             WorkshopItemSummaryMetric(
                 icon = Icons.Default.Person,
-                label = "作者",
+                label = "Автор",
                 value = detail?.authorName ?: state.item.authorName,
             ),
         )
@@ -111,7 +111,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.Default.Download,
-                    label = "订阅",
+                    label = "Подписки",
                     value = formatCount(it),
                 ),
             )
@@ -120,7 +120,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.Default.Visibility,
-                    label = "浏览",
+                    label = "Просмотры",
                     value = formatCount(it),
                 ),
             )
@@ -129,7 +129,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.Default.Storage,
-                    label = "大小",
+                    label = "Размер",
                     value = formatBinaryFileSize(it),
                 ),
             )
@@ -138,7 +138,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.Default.Extension,
-                    label = "前置",
+                    label = "Зависимости",
                     value = requiredItems.size.toString(),
                 ),
             )
@@ -147,7 +147,7 @@ internal fun WorkshopItemDetailScreen(
             add(
                 WorkshopItemSummaryMetric(
                     icon = Icons.AutoMirrored.Filled.Comment,
-                    label = "评论",
+                    label = "Комментарии",
                     value = formatCount(it),
                 ),
             )
@@ -156,10 +156,10 @@ internal fun WorkshopItemDetailScreen(
 
     if (state.showConnectionErrorState) {
         WorkshopCenteredState(
-            title = "啊哦，加载超时",
+            title = "Время ожидания истекло",
             message = state.message
-                ?: "啊哦，加载超时，您的网络环境可能不支持直连创意工坊，请开启加速器加速 steam 或科学上网后重试。",
-            actionLabel = "重试",
+                ?: "Похоже, ваша сеть не поддерживает прямое подключение к Steam Workshop. Включите ускоритель или VPN и попробуйте снова.",
+            actionLabel = "Повторить",
             onAction = onRetry,
             modifier = modifier.workshopChromePadding(topExtra = 24.dp, bottomExtra = 24.dp),
         )
@@ -191,7 +191,7 @@ internal fun WorkshopItemDetailScreen(
                     enabled = !isInModLibrary,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(if (isInModLibrary) "已在模组库中" else "添加到库")
+                    Text(if (isInModLibrary) "Уже в библиотеке" else "Добавить в библиотеку")
                 }
 
                 WorkshopButton(
@@ -231,7 +231,7 @@ internal fun WorkshopItemDetailScreen(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = null,
                         )
-                        Text(" 重试加载详情")
+                        Text(" Повторить загрузку сведений")
                     }
                 }
             }
@@ -245,14 +245,14 @@ internal fun WorkshopItemDetailScreen(
             ) {
                 WorkshopPanelCard {
                     Text(
-                        text = "简介",
+                        text = "Описание",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     if (description.isNotBlank()) {
                         if (state.translatedDescription != null) {
                             Text(
-                                text = "原文",
+                                text = "Оригинал",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
                             )
@@ -277,13 +277,13 @@ internal fun WorkshopItemDetailScreen(
                                     modifier = Modifier.size(18.dp),
                                     strokeWidth = 2.dp,
                                 )
-                                Text(" 正在翻译描述…")
+                                Text(" Перевод описания…")
                             } else {
                                 Text(
                                     if (state.translatedDescription == null) {
-                                        "翻译描述"
+                                        "Перевести описание"
                                     } else {
-                                        "重新翻译描述"
+                                        "Перевести заново"
                                     },
                                 )
                             }
@@ -301,7 +301,7 @@ internal fun WorkshopItemDetailScreen(
                             },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text("查看更新日志")
+                            Text("Список изменений")
                         }
                     }
 
@@ -314,7 +314,7 @@ internal fun WorkshopItemDetailScreen(
 
                     state.translatedDescription?.takeIf(String::isNotBlank)?.let { translatedDescription ->
                         Text(
-                            text = "译文",
+                            text = "Перевод",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -330,12 +330,12 @@ internal fun WorkshopItemDetailScreen(
             }
 
             if (state.isLoading) {
-                WorkshopLoadingBlock(label = "正在加载更完整的模组详情。")
+                WorkshopLoadingBlock(label = "Загрузка подробной информации о моде…")
             }
 
             state.message?.let { message ->
                 WorkshopMessageBanner(
-                    message = "$message\n如果网络不稳定，可以稍后重试；下载功能仍可直接使用。",
+                    message = "$message\nПри нестабильном соединении попробуйте позже. Загрузка при этом доступна.",
                     tone = MessageTone.Error,
                 )
             }
@@ -343,12 +343,12 @@ internal fun WorkshopItemDetailScreen(
             detail?.requiredItems?.takeIf { requiredItems -> requiredItems.isNotEmpty() }?.let { requiredItems ->
                 WorkshopPanelCard {
                     Text(
-                        text = "前置内容",
+                        text = "Зависимости",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "下载这个内容前，建议先准备以下 ${requiredItems.size} 个前置工坊物品。",
+                        text = "Перед загрузкой рекомендуется установить зависимые объекты Workshop: ${requiredItems.size}.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -365,24 +365,24 @@ internal fun WorkshopItemDetailScreen(
             detail?.let {
                 WorkshopPanelCard {
                     Text(
-                        text = "评论区",
+                        text = "Комментарии",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
                         text = when {
                             state.isLoadingComments && it.comments.isEmpty() ->
-                                "评论区加载中…"
+                                "Загрузка комментариев…"
                             it.commentCount == 0L ->
-                                "这件模组目前没有公开评论。"
+                                "У этого мода пока нет публичных комментариев."
                             it.commentCount != null && it.commentTotalPages != null ->
-                                "当前第 ${it.commentPage} / ${it.commentTotalPages} 页，Steam 共 ${formatCount(it.commentCount)} 条评论。"
+                                "Страница ${it.commentPage} из ${it.commentTotalPages}. Всего комментариев в Steam: ${formatCount(it.commentCount)}."
                             it.commentCount != null ->
-                                "当前第 ${it.commentPage} 页，Steam 共 ${formatCount(it.commentCount)} 条评论。"
+                                "Страница ${it.commentPage}. Всего комментариев в Steam: ${formatCount(it.commentCount)}."
                             it.comments.isNotEmpty() ->
-                                "当前第 ${it.commentPage} 页，已加载 ${it.comments.size} 条公开评论。"
+                                "Страница ${it.commentPage}. Загружено публичных комментариев: ${it.comments.size}."
                             else ->
-                                "暂时没有读取到公开评论，你也可以直接打开 Steam 评论页查看。"
+                                "Не удалось загрузить публичные комментарии. Их можно открыть на странице Steam."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -402,16 +402,16 @@ internal fun WorkshopItemDetailScreen(
                                 imageVector = Icons.Default.Refresh,
                                 contentDescription = null,
                             )
-                            Text(" 重试加载评论")
+                            Text(" Повторить загрузку комментариев")
                         }
                     }
 
                     if (state.isLoadingComments) {
                         CommentLoadingBlock(
                             message = if (it.comments.isEmpty()) {
-                                "加载中"
+                                "Загрузка"
                             } else {
-                                "正在加载评论…"
+                                "Загрузка комментариев…"
                             },
                         )
                     }
@@ -430,14 +430,14 @@ internal fun WorkshopItemDetailScreen(
                                 enabled = !state.isLoadingComments && it.hasPreviousCommentPage,
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Text("上一页")
+                                Text("Назад")
                             }
                             WorkshopOutlinedButton(
                                 onClick = onLoadNextCommentsPage,
                                 enabled = !state.isLoadingComments && it.hasNextCommentPage,
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Text("下一页")
+                                Text("Далее")
                             }
                         }
                     }
@@ -451,35 +451,35 @@ internal fun WorkshopItemDetailScreen(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
-                            "在 Steam 中打开对应评论页",
+                            "Открыть страницу комментариев в Steam",
                         )
                     }
                 }
 
                 WorkshopPanelCard {
                     Text(
-                        text = "模组信息",
+                        text = "Информация о моде",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     MetricFlow(
                         metrics = listOfNotNull(
-                            it.timeUpdatedEpochSeconds?.let(::formatUpdatedTime)?.let { value -> "更新 $value" },
-                            it.favorited?.let(::formatCount)?.let { value -> "收藏 $value" },
-                            it.tags.takeIf { tags -> tags.isNotEmpty() }?.let { tags -> "标签 ${tags.size}" },
+                            it.timeUpdatedEpochSeconds?.let(::formatUpdatedTime)?.let { value -> "Обновлён: $value" },
+                            it.favorited?.let(::formatCount)?.let { value -> "В избранном: $value" },
+                            it.tags.takeIf { tags -> tags.isNotEmpty() }?.let { tags -> "Тегов: ${tags.size}" },
                         ),
                     )
                     DetailLine(
-                        label = "文件大小",
-                        value = it.fileSizeBytes?.let(::formatBinaryFileSize) ?: "未知",
+                        label = "Размер файла",
+                        value = it.fileSizeBytes?.let(::formatBinaryFileSize) ?: "Неизвестно",
                     )
-                    DetailLine(label = "更新时间", value = it.timeUpdatedEpochSeconds?.let(::formatUpdatedTime) ?: "未知")
-                    DetailLine(label = "订阅数", value = it.subscriptions?.let(::formatCount) ?: "未知")
-                    DetailLine(label = "收藏数", value = it.favorited?.let(::formatCount) ?: "未知")
-                    DetailLine(label = "浏览量", value = it.views?.let(::formatCount) ?: "未知")
+                    DetailLine(label = "Обновлено", value = it.timeUpdatedEpochSeconds?.let(::formatUpdatedTime) ?: "Неизвестно")
+                    DetailLine(label = "Подписки", value = it.subscriptions?.let(::formatCount) ?: "Неизвестно")
+                    DetailLine(label = "В избранном", value = it.favorited?.let(::formatCount) ?: "Неизвестно")
+                    DetailLine(label = "Просмотры", value = it.views?.let(::formatCount) ?: "Неизвестно")
                     DetailLine(
-                        label = "标签",
-                        value = it.tags.takeIf { tags -> tags.isNotEmpty() }?.joinToString(" / ") ?: "暂无标签",
+                        label = "Теги",
+                        value = it.tags.takeIf { tags -> tags.isNotEmpty() }?.joinToString(" / ") ?: "Нет тегов",
                     )
                 }
             }
@@ -553,7 +553,7 @@ private fun CommentLine(
                 MetricPill(
                     text = comment.postedEpochSeconds
                         ?.let(::formatUpdatedTime)
-                        ?: comment.postedDisplayText.ifBlank { "时间未知" },
+                        ?: comment.postedDisplayText.ifBlank { "Время неизвестно" },
                 )
             }
             SelectionContainer {
@@ -663,7 +663,7 @@ private fun RequiredItemLine(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "暂无\n封面",
+                        text = "Нет\nобложки",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -689,11 +689,11 @@ private fun RequiredItemLine(
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (isDownloaded) {
-                        MetricPill(text = "已下载")
+                        MetricPill(text = "Загружено")
                     }
                 }
                 Text(
-                    text = item.descriptionSnippet.ifBlank { "暂无描述" },
+                    text = item.descriptionSnippet.ifBlank { "Описание отсутствует" },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

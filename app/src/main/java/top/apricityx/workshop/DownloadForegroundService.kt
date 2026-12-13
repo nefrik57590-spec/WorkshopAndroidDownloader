@@ -168,10 +168,10 @@ class DownloadForegroundService : Service() {
         val manager = getSystemService(NotificationManager::class.java) ?: return
         val channel = NotificationChannel(
             NOTIFICATION_CHANNEL_ID,
-            "后台下载",
+            "Загрузка в фоне",
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
-            description = "显示创意工坊下载进度并保持后台下载"
+            description = "Показывает ход загрузки из Steam Workshop и позволяет продолжать её в фоне"
             setShowBadge(false)
         }
         manager.createNotificationChannel(channel)

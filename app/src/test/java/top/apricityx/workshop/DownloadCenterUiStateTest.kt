@@ -73,8 +73,8 @@ class DownloadCenterUiStateTest {
             status = DownloadCenterTaskStatus.Paused,
         )
 
-        assertThat(failedTask.resumeActionLabel()).isEqualTo("重试下载")
-        assertThat(pausedTask.resumeActionLabel()).isEqualTo("继续下载")
+        assertThat(failedTask.resumeActionLabel()).isEqualTo("Повторить загрузку")
+        assertThat(pausedTask.resumeActionLabel()).isEqualTo("Продолжить загрузку")
     }
 
     @Test

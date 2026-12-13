@@ -46,7 +46,7 @@ class WorkshopDetailRepository(
         }
         val apiTitle = detail.stringValue("title")
         val apiDescription = SteamHtmlDecoder.decodeWorkshopApiDescription(detail.stringValue("description")).ifBlank {
-            item.descriptionSnippet.ifBlank { "暂无描述。" }
+            item.descriptionSnippet.ifBlank { "Описание отсутствует." }
         }
         val requiredItems = runCatching {
             enrichRequiredItems(
@@ -374,7 +374,7 @@ class WorkshopDetailRepository(
                 }
                 WorkshopComment(
                     id = id,
-                    authorName = authorName.ifBlank { "未知用户" },
+                    authorName = authorName.ifBlank { "Пользователь неизвестен" },
                     profileUrl = profileUrl,
                     content = content,
                     postedEpochSeconds = postedEpochSeconds,
